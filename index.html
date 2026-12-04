@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c34">
+  <meta name="description" content="A cheerful English Tuesday class: explore the alphabet, everyday acronyms, and ten Christmas movie favorites.">
+  <title>English Tuesday — A Little Holiday English</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pine: #183c34;
+      --pine-light: #285447;
+      --berry: #bd4d43;
+      --cream: #fbf8f0;
+      --paper: #fffdf8;
+      --ink: #26342f;
+      --muted: #6f7a72;
+      --line: #e8e4d9;
+      --gold: #e7b85c;
+      --shadow: 0 18px 50px rgba(27, 55, 45, .09);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--ink); }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+
+    .topbar {
+      position: absolute;
+      z-index: 2;
+      inset: 0 0 auto;
+      color: #fffdf8;
+    }
+    .topbar-inner { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.32); border-radius: 50%; color: var(--gold); font-size: 19px; }
+    nav { display: flex; align-items: center; gap: 29px; }
+    nav a { color: rgba(255,255,255,.78); font-size: 13px; font-weight: 700; text-decoration: none; transition: color .2s ease; }
+    nav a:hover, nav a:focus-visible { color: #fff; }
+    .nav-cta { padding: 11px 16px; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      color: #fffdf8;
+      background:
+        radial-gradient(ellipse at 82% 24%, rgba(231,184,92,.14), transparent 30%),
+        radial-gradient(ellipse at 8% 100%, rgba(91,139,112,.22), transparent 36%),
+        var(--pine);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: -120px;
+      bottom: -240px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 72px rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; padding-block: 132px 82px; max-width: 700px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1 { max-width: 680px; margin: 23px 0 17px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(52px, 8vw, 88px); font-weight: 400; line-height: .99; letter-spacing: -.055em; }
+    h1 em { color: var(--gold); font-weight: 400; }
+    .hero-copy { max-width: 480px; margin: 0; color: rgba(255,255,255,.72); font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 19px; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 47px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--gold); color: var(--pine); font-weight: 800; font-size: 13px; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); background: #f0c975; }
+    .hero-note { color: rgba(255,255,255,.62); font-size: 12px; }
+    .hero-sparkle { position: absolute; color: rgba(231,184,92,.7); }
+    .sparkle-one { top: 26%; right: 19%; font-size: 25px; }
+    .sparkle-two { top: 39%; right: 9%; font-size: 15px; }
+    .sparkle-three { right: 31%; bottom: 23%; font-size: 17px; }
+
+    .lesson-strip { position: relative; z-index: 1; margin-top: -1px; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .strip-inner { min-height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .strip-intro { color: var(--muted); font-size: 12px; }
+    .strip-intro strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 13px; }
+    .lesson-steps { display: flex; align-items: center; gap: clamp(16px, 4vw, 45px); }
+    .step { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .step-number { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--berry); font-size: 11px; }
+
+    section { scroll-margin-top: 28px; }
+    .section { padding-block: 94px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 35px; }
+    .section-kicker { margin: 0 0 10px; color: var(--berry); font-size: 10px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 5vw, 54px); font-weight: 400; line-height: 1.08; letter-spacing: -.04em; }
+    .section-description { max-width: 380px; margin: 0 0 4px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .alphabet-section { background: var(--paper); }
+    .color-curiosity { display: flex; align-items: flex-start; gap: 13px; margin: -10px 0 25px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 12px; background: #f5f1e7; }
+    .color-swatches { display: flex; flex: 0 0 auto; gap: 5px; padding-top: 3px; }
+    .color-swatches span { width: 12px; height: 12px; border-radius: 50%; }
+    .color-swatches span:first-child { background: var(--pine-light); }
+    .color-swatches span:last-child { background: var(--berry); }
+    .color-curiosity p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .color-curiosity strong { color: var(--pine); }
+    .alphabet-grid { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 9px; }
+    .letter-card {
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .letter-card:hover, .letter-card:focus-visible { transform: translateY(-3px); border-color: #c5a35b; box-shadow: 0 8px 18px rgba(27,55,45,.08); outline: none; }
+    .letter-card strong { color: var(--pine); font-family: Georgia, "Times New Roman", serif; font-size: 25px; line-height: 1; }
+    .letter-card span { color: var(--muted); font-size: 9px; }
+    .alphabet-hint { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; color: var(--muted); font-size: 11px; }
+    .alphabet-hint span { color: var(--berry); font-size: 15px; }
+
+    .acronyms-section { background: var(--cream); }
+    .acronym-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .acronym-card { min-height: 147px; padding: 22px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
+    .acronym-card h3 { margin: 0 0 9px; color: var(--berry); font-size: 20px; letter-spacing: .04em; }
+    .acronym-card p { margin: 0; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.5; }
+    .acronym-card .translation { margin-top: 5px; color: var(--pine-light); font-size: 12px; font-weight: 600; }
+    .acronym-card small { display: block; margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .translation-toggle { margin: 0 0 18px; padding: 10px 15px; border: 1px solid #c9d3ca; border-radius: 99px; background: var(--paper); color: var(--pine); cursor: pointer; font-size: 12px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
+    .translation-toggle:hover { transform: translateY(-1px); background: #edf2eb; }
+    .translation-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .say-it { margin-top: 24px; padding: 17px 20px; border-left: 3px solid var(--gold); background: #f2ecdc; color: #566158; font-size: 12px; line-height: 1.7; }
+    .say-it strong { color: var(--pine); }
+
+    .movies-section { background: var(--pine); color: #fffdf8; }
+    .movies-section .section-kicker { color: var(--gold); }
+    .movies-section .section-description { color: rgba(255,255,255,.64); }
+    .movie-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 42px; counter-reset: movies; }
+    .movie {
+      counter-increment: movies;
+      min-height: 92px;
+      display: grid;
+      grid-template-columns: 39px 1fr auto;
+      align-items: center;
+      gap: 15px;
+      border-top: 1px solid rgba(255,255,255,.15);
+    }
+    .movie::before { content: counter(movies, decimal-leading-zero); color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-size: 18px; }
+    .movie h3 { margin: 0 0 5px; font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 400; }
+    .movie p { margin: 0; color: rgba(255,255,255,.57); font-size: 11px; }
+    .movie-year { color: rgba(255,255,255,.54); font-size: 11px; }
+    .movie-prompt { margin-top: 29px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; color: rgba(255,255,255,.76); font-size: 12px; line-height: 1.7; }
+    .movie-prompt strong { color: var(--gold); }
+
+    .closing { padding-block: 70px; text-align: center; background: #f2ecdc; }
+    .closing .section-kicker { margin-bottom: 14px; }
+    .closing h2 { font-size: clamp(34px, 5vw, 48px); }
+    .closing p:last-child { margin: 15px 0 0; color: var(--muted); font-size: 13px; }
+    footer { padding-block: 22px; background: var(--paper); color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; }
+    .footer-inner span:last-child { color: var(--berry); }
+
+    @media (max-width: 760px) {
+      .hero { min-height: 530px; }
+      .hero-content { padding-top: 125px; }
+      .strip-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 19px; }
+      .lesson-steps { width: 100%; justify-content: space-between; gap: 8px; }
+      .step { gap: 6px; font-size: 10px; }
+      .section { padding-block: 70px; }
+      .alphabet-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+      .acronym-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .section-description { max-width: 520px; }
+      .movie-list { gap: 0 22px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .topbar-inner { height: 70px; }
+      nav { gap: 13px; }
+      nav a { font-size: 11px; }
+      nav .nav-cta { padding: 9px 11px; }
+      .brand { gap: 7px; font-size: 13px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .hero { min-height: 520px; }
+      .hero-copy { font-size: 14px; }
+      .hero-note { font-size: 11px; }
+      .lesson-steps { flex-wrap: wrap; justify-content: flex-start; gap: 12px 20px; }
+      .acronym-grid { gap: 9px; }
+      .acronym-card { min-height: 135px; padding: 16px; }
+      .movie-list { grid-template-columns: 1fr; }
+      .movie { min-height: 77px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home" aria-label="English Tuesday home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>english tuesday</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#alphabet">Alphabet</a>
+        <a href="#acronyms">Acronyms</a>
+        <a class="nav-cta" href="#movies">Movie club <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <span class="hero-sparkle sparkle-one" aria-hidden="true">✳</span>
+      <span class="hero-sparkle sparkle-two" aria-hidden="true">✦</span>
+      <span class="hero-sparkle sparkle-three" aria-hidden="true">✧</span>
+      <div class="wrap hero-content">
+        <p class="eyebrow">Your festive English lesson</p>
+        <h1 id="hero-title">A little English,<br><em>a lot of cheer.</em></h1>
+        <p class="hero-copy">Warm up with the alphabet, learn the shortcuts people use every day, and finish with a Christmas movie night list.</p>
+        <div class="hero-actions">
+          <a class="button" href="#alphabet">Let’s get started <span aria-hidden="true">↓</span></a>
+          <span class="hero-note">Three little lessons. One festive Tuesday.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="lesson-strip" aria-label="Lesson outline">
+      <div class="wrap strip-inner">
+        <div class="strip-intro"><strong>Today’s lesson</strong>A quick, cheerful English refresh</div>
+        <div class="lesson-steps">
+          <div class="step"><span class="step-number">01</span> ABCs</div>
+          <div class="step"><span class="step-number">02</span> Everyday acronyms</div>
+          <div class="step"><span class="step-number">03</span> Christmas movies</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section alphabet-section" id="alphabet" aria-labelledby="alphabet-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Lesson one · the building blocks</p>
+            <h2 id="alphabet-title">Meet your ABCs.</h2>
+          </div>
+          <p class="section-description">There are 26 letters in the English alphabet. Tap any letter to hear its name spoken aloud.</p>
+        </div>
+        <aside class="color-curiosity" aria-label="Christmas color curiosity">
+          <span class="color-swatches" aria-hidden="true"><span></span><span></span></span>
+          <p><strong>Christmas color curiosity:</strong> Holly has glossy green leaves and bright red berries, and evergreen plants stay colorful through winter. These natural decorations helped make red and green familiar Christmas colors over time.</p>
+        </aside>
+        <div class="alphabet-grid" aria-label="Interactive English alphabet">
+          <button class="letter-card" type="button" data-letter="A" aria-label="Hear the letter A"><strong>A</strong><span>ay</span></button>
+          <button class="letter-card" type="button" data-letter="B" aria-label="Hear the letter B"><strong>B</strong><span>bee</span></button>
+          <button class="letter-card" type="button" data-letter="C" aria-label="Hear the letter C"><strong>C</strong><span>see</span></button>
+          <button class="letter-card" type="button" data-letter="D" aria-label="Hear the letter D"><strong>D</strong><span>dee</span></button>
+          <button class="letter-card" type="button" data-letter="E" aria-label="Hear the letter E"><strong>E</strong><span>ee</span></button>
+          <button class="letter-card" type="button" data-letter="F" aria-label="Hear the letter F"><strong>F</strong><span>ef</span></button>
+          <button class="letter-card" type="button" data-letter="G" aria-label="Hear the letter G"><strong>G</strong><span>jee</span></button>
+          <button class="letter-card" type="button" data-letter="H" aria-label="Hear the letter H"><strong>H</strong><span>aych</span></button>
+          <button class="letter-card" type="button" data-letter="I" aria-label="Hear the letter I"><strong>I</strong><span>eye</span></button>
+          <button class="letter-card" type="button" data-letter="J" aria-label="Hear the letter J"><strong>J</strong><span>jay</span></button>
+          <button class="letter-card" type="button" data-letter="K" aria-label="Hear the letter K"><strong>K</strong><span>kay</span></button>
+          <button class="letter-card" type="button" data-letter="L" aria-label="Hear the letter L"><strong>L</strong><span>el</span></button>
+          <button class="letter-card" type="button" data-letter="M" aria-label="Hear the letter M"><strong>M</strong><span>em</span></button>
+          <button class="letter-card" type="button" data-letter="N" aria-label="Hear the letter N"><strong>N</strong><span>en</span></button>
+          <button class="letter-card" type="button" data-letter="O" aria-label="Hear the letter O"><strong>O</strong><span>oh</span></button>
+          <button class="letter-card" type="button" data-letter="P" aria-label="Hear the letter P"><strong>P</strong><span>pee</span></button>
+          <button class="letter-card" type="button" data-letter="Q" aria-label="Hear the letter Q"><strong>Q</strong><span>cue</span></button>
+          <button class="letter-card" type="button" data-letter="R" aria-label="Hear the letter R"><strong>R</strong><span>ar</span></button>
+          <button class="letter-card" type="button" data-letter="S" aria-label="Hear the letter S"><strong>S</strong><span>ess</span></button>
+          <button class="letter-card" type="button" data-letter="T" aria-label="Hear the letter T"><strong>T</strong><span>tee</span></button>
+          <button class="letter-card" type="button" data-letter="U" aria-label="Hear the letter U"><strong>U</strong><span>you</span></button>
+          <button class="letter-card" type="button" data-letter="V" aria-label="Hear the letter V"><strong>V</strong><span>vee</span></button>
+          <button class="letter-card" type="button" data-letter="W" aria-label="Hear the letter W"><strong>W</strong><span>double-u</span></button>
+          <button class="letter-card" type="button" data-letter="X" aria-label="Hear the letter X"><strong>X</strong><span>ex</span></button>
+          <button class="letter-card" type="button" data-letter="Y" aria-label="Hear the letter Y"><strong>Y</strong><span>why</span></button>
+          <button class="letter-card" type="button" data-letter="Z" aria-label="Hear the letter Z"><strong>Z</strong><span>zee / zed</span></button>
+        </div>
+        <p class="alphabet-hint"><span aria-hidden="true">♪</span> Letter names are written as a pronunciation guide. Z is “zee” in American English and “zed” in British English.</p>
+      </div>
+    </section>
+
+    <section class="section acronyms-section" id="acronyms" aria-labelledby="acronyms-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Lesson two · little shortcuts</p>
+            <h2 id="acronyms-title">Text like a local.</h2>
+          </div>
+          <p class="section-description">These common abbreviations pop up in messages, chats, and everyday conversation.</p>
+        </div>
+        <button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button>
+        <div class="acronym-grid">
+          <article class="acronym-card"><h3>ASAP</h3><p>As soon as possible</p><p class="translation" lang="pt-BR" hidden>PT: O mais rápido possível</p><small>“Can you send me the address ASAP?”</small></article>
+          <article class="acronym-card"><h3>BTW</h3><p>By the way</p><p class="translation" lang="pt-BR" hidden>PT: A propósito</p><small>“BTW, I loved that movie!”</small></article>
+          <article class="acronym-card"><h3>FYI</h3><p>For your information</p><p class="translation" lang="pt-BR" hidden>PT: Para sua informação</p><small>“FYI, the party starts at seven.”</small></article>
+          <article class="acronym-card"><h3>IDK</h3><p>I don’t know</p><p class="translation" lang="pt-BR" hidden>PT: Não sei</p><small>“IDK what to watch tonight.”</small></article>
+          <article class="acronym-card"><h3>LOL</h3><p>Laughing out loud</p><p class="translation" lang="pt-BR" hidden>PT: Rindo muito (similar to “kkkk”)</p><small>Used in a message to show something is funny.</small></article>
+          <article class="acronym-card"><h3>OMG</h3><p>Oh my God</p><p class="translation" lang="pt-BR" hidden>PT: Meu Deus!</p><small>An informal way to show surprise or excitement.</small></article>
+          <article class="acronym-card"><h3>DIY</h3><p>Do it yourself</p><p class="translation" lang="pt-BR" hidden>PT: Faça você mesmo</p><small>“We made a DIY wreath for the front door.”</small></article>
+          <article class="acronym-card"><h3>RSVP</h3><p>Please respond</p><p class="translation" lang="pt-BR" hidden>PT: Favor confirmar presença</p><small>From French “Répondez s’il vous plaît”; reply to an invitation.</small></article>
+          <article class="acronym-card"><h3>AKA</h3><p>Also known as</p><p class="translation" lang="pt-BR" hidden>PT: Também conhecido como</p><small>“The film is AKA ‘The Christmas classic.’”</small></article>
+          <article class="acronym-card"><h3>FAQ</h3><p>Frequently asked questions</p><p class="translation" lang="pt-BR" hidden>PT: Perguntas frequentes</p><small>A list of questions people often ask.</small></article>
+          <article class="acronym-card"><h3>ETA</h3><p>Estimated time of arrival</p><p class="translation" lang="pt-BR" hidden>PT: Previsão de chegada</p><small>“What’s your ETA? We saved you a seat.”</small></article>
+          <article class="acronym-card"><h3>TBA</h3><p>To be announced</p><p class="translation" lang="pt-BR" hidden>PT: A ser anunciado</p><small>The details haven’t been shared yet.</small></article>
+        </div>
+        <div class="say-it"><strong>Quick note:</strong> Some are spoken as words (like “LOL”), while others are read letter by letter (like “ASAP”). Most are informal, so save them for friendly messages rather than formal writing.</div>
+      </div>
+    </section>
+
+    <section class="section movies-section" id="movies" aria-labelledby="movies-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Lesson three · movie club</p>
+            <h2 id="movies-title">The Christmas<br>movie watchlist.</h2>
+          </div>
+          <p class="section-description">Ten much-loved holiday picks for your next cozy movie night. Pick one and tell us what you think!</p>
+        </div>
+        <div class="movie-list">
+          <article class="movie"><div><h3>It’s a Wonderful Life</h3><p>A heartfelt classic about community and second chances.</p></div><span class="movie-year">1946</span></article>
+          <article class="movie"><div><h3>Home Alone</h3><p>A kid defends his house with a little holiday ingenuity.</p></div><span class="movie-year">1990</span></article>
+          <article class="movie"><div><h3>Elf</h3><p>A cheerful misfit brings North Pole spirit to New York.</p></div><span class="movie-year">2003</span></article>
+          <article class="movie"><div><h3>The Muppet Christmas Carol</h3><p>Charles Dickens’s classic, with a lovable Muppet twist.</p></div><span class="movie-year">1992</span></article>
+          <article class="movie"><div><h3>Miracle on 34th Street</h3><p>A department-store Santa inspires a little belief.</p></div><span class="movie-year">1947</span></article>
+          <article class="movie"><div><h3>The Polar Express</h3><p>A magical train ride to the North Pole on Christmas Eve.</p></div><span class="movie-year">2004</span></article>
+          <article class="movie"><div><h3>National Lampoon’s Christmas Vacation</h3><p>One family’s very chaotic attempt at a perfect Christmas.</p></div><span class="movie-year">1989</span></article>
+          <article class="movie"><div><h3>Love Actually</h3><p>Several stories of love come together in London at Christmas.</p></div><span class="movie-year">2003</span></article>
+          <article class="movie"><div><h3>The Nightmare Before Christmas</h3><p>Halloween Town’s Pumpkin King discovers Christmas.</p></div><span class="movie-year">1993</span></article>
+          <article class="movie"><div><h3>Klaus</h3><p>An unlikely friendship helps bring kindness to a cold town.</p></div><span class="movie-year">2019</span></article>
+        </div>
+        <div class="movie-prompt"><strong>Pair up &amp; practice:</strong> “My favorite Christmas movie is ___ because ___.” &nbsp;·&nbsp; “I’d recommend ___ to someone who likes ___.”</div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <p class="section-kicker">That’s a wrap</p>
+        <h2 id="closing-title">You’re ready to sleigh. ✨</h2>
+        <p>Happy English Tuesday — and happy holidays!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>English Tuesday · A little holiday English</span>
+      <span>Keep learning. Keep cozy. ☃</span>
+    </div>
+  </footer>
+
+  <script>
+    const letterCards = document.querySelectorAll(".letter-card");
+    const translationToggle = document.querySelector(".translation-toggle");
+    const translations = document.querySelectorAll(".translation");
+
+    translationToggle.addEventListener("click", () => {
+      const showTranslations = translationToggle.getAttribute("aria-expanded") !== "true";
+      translations.forEach((translation) => {
+        translation.hidden = !showTranslations;
+      });
+      translationToggle.setAttribute("aria-expanded", String(showTranslations));
+      translationToggle.textContent = showTranslations
+        ? "Hide Portuguese translations"
+        : "Show Portuguese translations";
+    });
+
+    letterCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) {
+          window.alert("Your browser does not support spoken letter names.");
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(card.dataset.letter);
+        utterance.lang = "en-US";
+        utterance.rate = 0.8;
+        window.speechSynthesis.speak(utterance);
+      });
+    });
+  </script>
+</body>
+</html>
