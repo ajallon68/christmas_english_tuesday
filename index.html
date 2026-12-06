@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183c34">
-  <meta name="description" content="A cheerful English Tuesday class: explore the alphabet, everyday acronyms, and ten Christmas movie favorites.">
+  <meta name="description" content="A cheerful English Tuesday class: explore the alphabet, everyday acronyms, Christmas characters and movies, and a live multiplayer quiz.">
   <title>English Tuesday — A Little Holiday English</title>
   <style>
     :root {
@@ -97,6 +97,12 @@
     h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 5vw, 54px); font-weight: 400; line-height: 1.08; letter-spacing: -.04em; }
     .section-description { max-width: 380px; margin: 0 0 4px; color: var(--muted); font-size: 14px; line-height: 1.75; }
     .alphabet-section { background: var(--paper); }
+    .alphabet-video-section { padding-block: 58px; background: #f2ecdc; }
+    .alphabet-video-heading { margin-bottom: 24px; text-align: center; }
+    .alphabet-video-heading .section-kicker { margin-bottom: 8px; }
+    .alphabet-video-heading h2 { font-size: clamp(30px, 4vw, 42px); }
+    .video-frame { width: min(760px, 100%); margin-inline: auto; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 14px; background: #000; box-shadow: var(--shadow); }
+    .video-frame video { display: block; width: 100%; height: 100%; }
     .color-curiosity { display: flex; align-items: flex-start; gap: 13px; margin: -10px 0 25px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 12px; background: #f5f1e7; }
     .color-swatches { display: flex; flex: 0 0 auto; gap: 5px; padding-top: 3px; }
     .color-swatches span { width: 12px; height: 12px; border-radius: 50%; }
@@ -129,16 +135,20 @@
     .acronyms-section { background: var(--cream); }
     .acronym-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .acronym-card { min-height: 147px; padding: 22px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
-    .acronym-card h3 { margin: 0 0 9px; color: var(--berry); font-size: 20px; letter-spacing: .04em; }
-    .acronym-card p { margin: 0; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.5; }
-    .acronym-card .translation { margin-top: 5px; color: var(--pine-light); font-size: 12px; font-weight: 600; }
-    .acronym-card small { display: block; margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.55; }
-    .translation-toggle { margin: 0 0 18px; padding: 10px 15px; border: 1px solid #c9d3ca; border-radius: 99px; background: var(--paper); color: var(--pine); cursor: pointer; font-size: 12px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
+    .acronym-card h3 { margin: 0 0 9px; color: var(--berry); font-size: 22px; letter-spacing: .04em; }
+    .acronym-card p { margin: 0; color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.5; }
+    .acronym-card .translation { margin-top: 5px; color: var(--pine-light); font-size: 14px; font-weight: 600; }
+    .acronym-card small { display: block; margin-top: 9px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .translation-toggle { width: 100%; margin: 10px 0 0; padding: 8px 10px; border: 1px solid #c9d3ca; border-radius: 99px; background: var(--paper); color: var(--pine); cursor: pointer; font-size: 13px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
     .translation-toggle:hover { transform: translateY(-1px); background: #edf2eb; }
     .translation-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     [hidden] { display: none !important; }
     .say-it { margin-top: 24px; padding: 17px 20px; border-left: 3px solid var(--gold); background: #f2ecdc; color: #566158; font-size: 12px; line-height: 1.7; }
     .say-it strong { color: var(--pine); }
+
+    .quiz-section { background: var(--paper); }
+    .quiz-callout { max-width: 760px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-inline: auto; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--cream); }
+    .quiz-callout p { max-width: 470px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
 
     .movies-section { background: var(--pine); color: #fffdf8; }
     .movies-section .section-kicker { color: var(--gold); }
@@ -160,6 +170,16 @@
     .movie-prompt { margin-top: 29px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; color: rgba(255,255,255,.76); font-size: 12px; line-height: 1.7; }
     .movie-prompt strong { color: var(--gold); }
 
+    .characters-section { background: var(--cream); }
+    .character-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .character-card { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+    .character-card img { display: block; width: 100%; height: 220px; object-fit: cover; object-position: center 35%; }
+    .character-card-content { padding: 19px; }
+    .character-label { margin: 0 0 7px; color: var(--berry); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .character-card h3 { margin: 0 0 9px; color: var(--pine); font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 400; }
+    .character-card-content > .character-description { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .character-card-content > p.translation { margin: 9px 0 0; color: var(--pine-light); font-size: 13px; font-weight: 600; line-height: 1.7; }
+
     .closing { padding-block: 70px; text-align: center; background: #f2ecdc; }
     .closing .section-kicker { margin-bottom: 14px; }
     .closing h2 { font-size: clamp(34px, 5vw, 48px); }
@@ -180,13 +200,14 @@
       .section-heading { align-items: flex-start; flex-direction: column; }
       .section-description { max-width: 520px; }
       .movie-list { gap: 0 22px; }
+      .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 520px) {
       .wrap { width: min(100% - 32px, 1120px); }
-      .topbar-inner { height: 70px; }
-      nav { gap: 13px; }
-      nav a { font-size: 11px; }
-      nav .nav-cta { padding: 9px 11px; }
+      .topbar-inner { height: auto; min-height: 70px; padding-block: 8px; }
+      nav { max-width: 58%; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+      nav a { font-size: 10px; }
+      nav .nav-cta { padding: 7px 8px; }
       .brand { gap: 7px; font-size: 13px; }
       .brand-mark { width: 30px; height: 30px; }
       .hero { min-height: 520px; }
@@ -197,6 +218,8 @@
       .acronym-card { min-height: 135px; padding: 16px; }
       .movie-list { grid-template-columns: 1fr; }
       .movie { min-height: 77px; }
+      .character-grid { grid-template-columns: 1fr; }
+      .character-card img { height: 240px; }
       .footer-inner { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -214,6 +237,8 @@
       <nav aria-label="Main navigation">
         <a href="#alphabet">Alphabet</a>
         <a href="#acronyms">Acronyms</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="#characters">Characters</a>
         <a class="nav-cta" href="#movies">Movie club <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -227,7 +252,7 @@
       <div class="wrap hero-content">
         <p class="eyebrow">Your festive English lesson</p>
         <h1 id="hero-title">A little English,<br><em>a lot of cheer.</em></h1>
-        <p class="hero-copy">Warm up with the alphabet, learn the shortcuts people use every day, and finish with a Christmas movie night list.</p>
+        <p class="hero-copy">Warm up with the alphabet, learn everyday shortcuts, explore Christmas movies, meet festive characters, and finish with a quick multiplayer quiz.</p>
         <div class="hero-actions">
           <a class="button" href="#alphabet">Let’s get started <span aria-hidden="true">↓</span></a>
           <span class="hero-note">Three little lessons. One festive Tuesday.</span>
@@ -242,6 +267,7 @@
           <div class="step"><span class="step-number">01</span> ABCs</div>
           <div class="step"><span class="step-number">02</span> Everyday acronyms</div>
           <div class="step"><span class="step-number">03</span> Christmas movies</div>
+          <div class="step"><span class="step-number">04</span> Multiplayer quiz</div>
         </div>
       </div>
     </div>
@@ -291,6 +317,21 @@
       </div>
     </section>
 
+    <section class="alphabet-video-section" aria-labelledby="alphabet-video-title">
+      <div class="wrap">
+        <div class="alphabet-video-heading">
+          <p class="section-kicker">Extra practice</p>
+          <h2 id="alphabet-video-title">Watch the alphabet video.</h2>
+        </div>
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" aria-label="English alphabet video">
+            <source src="videos/the-alphabet-song-vídeo-oficial---xspb-2---xuxa.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+        </div>
+      </div>
+    </section>
+
     <section class="section acronyms-section" id="acronyms" aria-labelledby="acronyms-title">
       <div class="wrap">
         <div class="section-heading">
@@ -300,20 +341,19 @@
           </div>
           <p class="section-description">These common abbreviations pop up in messages, chats, and everyday conversation.</p>
         </div>
-        <button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button>
         <div class="acronym-grid">
-          <article class="acronym-card"><h3>ASAP</h3><p>As soon as possible</p><p class="translation" lang="pt-BR" hidden>PT: O mais rápido possível</p><small>“Can you send me the address ASAP?”</small></article>
-          <article class="acronym-card"><h3>BTW</h3><p>By the way</p><p class="translation" lang="pt-BR" hidden>PT: A propósito</p><small>“BTW, I loved that movie!”</small></article>
-          <article class="acronym-card"><h3>FYI</h3><p>For your information</p><p class="translation" lang="pt-BR" hidden>PT: Para sua informação</p><small>“FYI, the party starts at seven.”</small></article>
-          <article class="acronym-card"><h3>IDK</h3><p>I don’t know</p><p class="translation" lang="pt-BR" hidden>PT: Não sei</p><small>“IDK what to watch tonight.”</small></article>
-          <article class="acronym-card"><h3>LOL</h3><p>Laughing out loud</p><p class="translation" lang="pt-BR" hidden>PT: Rindo muito (similar to “kkkk”)</p><small>Used in a message to show something is funny.</small></article>
-          <article class="acronym-card"><h3>OMG</h3><p>Oh my God</p><p class="translation" lang="pt-BR" hidden>PT: Meu Deus!</p><small>An informal way to show surprise or excitement.</small></article>
-          <article class="acronym-card"><h3>DIY</h3><p>Do it yourself</p><p class="translation" lang="pt-BR" hidden>PT: Faça você mesmo</p><small>“We made a DIY wreath for the front door.”</small></article>
-          <article class="acronym-card"><h3>RSVP</h3><p>Please respond</p><p class="translation" lang="pt-BR" hidden>PT: Favor confirmar presença</p><small>From French “Répondez s’il vous plaît”; reply to an invitation.</small></article>
-          <article class="acronym-card"><h3>AKA</h3><p>Also known as</p><p class="translation" lang="pt-BR" hidden>PT: Também conhecido como</p><small>“The film is AKA ‘The Christmas classic.’”</small></article>
-          <article class="acronym-card"><h3>FAQ</h3><p>Frequently asked questions</p><p class="translation" lang="pt-BR" hidden>PT: Perguntas frequentes</p><small>A list of questions people often ask.</small></article>
-          <article class="acronym-card"><h3>ETA</h3><p>Estimated time of arrival</p><p class="translation" lang="pt-BR" hidden>PT: Previsão de chegada</p><small>“What’s your ETA? We saved you a seat.”</small></article>
-          <article class="acronym-card"><h3>TBA</h3><p>To be announced</p><p class="translation" lang="pt-BR" hidden>PT: A ser anunciado</p><small>The details haven’t been shared yet.</small></article>
+          <article class="acronym-card"><h3>ASAP</h3><p>As soon as possible</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: O mais rápido possível</p><small>“Can you send me the address ASAP?”</small></article>
+          <article class="acronym-card"><h3>BTW</h3><p>By the way</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: A propósito</p><small>“BTW, I loved that movie!”</small></article>
+          <article class="acronym-card"><h3>FYI</h3><p>For your information</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Para sua informação</p><small>“FYI, the party starts at seven.”</small></article>
+          <article class="acronym-card"><h3>IDK</h3><p>I don’t know</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Não sei</p><small>“IDK what to watch tonight.”</small></article>
+          <article class="acronym-card"><h3>LOL</h3><p>Laughing out loud</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Rindo muito (similar to “kkkk”)</p><small>Used in a message to show something is funny.</small></article>
+          <article class="acronym-card"><h3>OMG</h3><p>Oh my God</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Meu Deus!</p><small>An informal way to show surprise or excitement.</small></article>
+          <article class="acronym-card"><h3>DIY</h3><p>Do it yourself</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Faça você mesmo</p><small>“We made a DIY wreath for the front door.”</small></article>
+          <article class="acronym-card"><h3>RSVP</h3><p>Please respond</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Favor confirmar presença</p><small>From French “Répondez s’il vous plaît”; reply to an invitation.</small></article>
+          <article class="acronym-card"><h3>AKA</h3><p>Also known as</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Também conhecido como</p><small>“The film is AKA ‘The Christmas classic.’”</small></article>
+          <article class="acronym-card"><h3>FAQ</h3><p>Frequently asked questions</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Perguntas frequentes</p><small>A list of questions people often ask.</small></article>
+          <article class="acronym-card"><h3>ETA</h3><p>Estimated time of arrival</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Previsão de chegada</p><small>“What’s your ETA? We saved you a seat.”</small></article>
+          <article class="acronym-card"><h3>TBA</h3><p>To be announced</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: A ser anunciado</p><small>The details haven’t been shared yet.</small></article>
         </div>
         <div class="say-it"><strong>Quick note:</strong> Some are spoken as words (like “LOL”), while others are read letter by letter (like “ASAP”). Most are informal, so save them for friendly messages rather than formal writing.</div>
       </div>
@@ -344,6 +384,96 @@
       </div>
     </section>
 
+    <section class="section characters-section" id="characters" aria-labelledby="characters-title" lang="pt-BR">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Quadro de personagens</p>
+            <h2 id="characters-title">Curiosidades de Natal.</h2>
+          </div>
+          <p class="section-description">Conheça as histórias e referências natalinas por trás dos personagens da turma.</p>
+        </div>
+        <div class="character-grid">
+          <article class="character-card">
+            <img src="images/alek_rudolph.webp" alt="Alek fantasiado de rena Rudolph, com nariz vermelho e chifres." loading="lazy">
+            <div class="character-card-content">
+              <p class="character-label">Alek · Rudolph</p>
+              <h3 lang="en">Rudolph, the Red-Nosed Reindeer</h3>
+              <p class="character-description" lang="en">Rudolph was created by Robert L. May in 1939 for a Christmas booklet commissioned by the Montgomery Ward department store. His story became even more famous through the 1964 stop-motion TV special <cite>Rudolph the Red-Nosed Reindeer</cite>.</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="alek-translation">Show Portuguese translations</button>
+              <p class="translation" id="alek-translation" lang="pt-BR" hidden>PT: Rudolph, a rena do nariz vermelho, foi criado por Robert L. May em 1939 para um livreto de Natal encomendado pela loja Montgomery Ward. A história ficou ainda mais famosa com o especial de TV em stop motion <cite>Rudolph the Red-Nosed Reindeer</cite>, de 1964.</p>
+            </div>
+          </article>
+          <article class="character-card">
+            <img src="images/caio_boneco_de_neve.gif" alt="Caio caracterizado como um boneco de neve." loading="lazy">
+            <div class="character-card-content">
+              <p class="character-label">Caio · boneco de neve</p>
+              <h3 lang="en">A Winter Classic</h3>
+              <p class="character-description" lang="en">Building snowmen is an old winter pastime, especially in colder parts of Europe. The figure became famous in pop culture through <cite>Frosty the Snowman</cite>: the 1950 song inspired an animated TV special in 1969.</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="caio-translation">Show Portuguese translations</button>
+              <p class="translation" id="caio-translation" lang="pt-BR" hidden>PT: Fazer bonecos de neve é um antigo passatempo de inverno, especialmente nas regiões mais frias da Europa. A figura ficou famosa na cultura pop com <cite>Frosty the Snowman</cite>: a canção de 1950 inspirou um especial animado de TV em 1969.</p>
+            </div>
+          </article>
+          <article class="character-card">
+            <img src="images/felipe_dolynho.webp" alt="Felipe usando uma fantasia natalina do mascote Dollynho." loading="lazy">
+            <div class="character-card-content">
+              <p class="character-label">Felipe · Dollynho</p>
+              <h3 lang="en">The Mascot in Holiday Spirit</h3>
+              <p class="character-description" lang="en">Dollynho is the mascot of Guaraná Dolly and became well known through TV commercials, with a memorable look and catchphrase—including an ad remembered from RedeTV!. With a Santa hat and Christmas decorations, Felipe brings the character to the holiday party.</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="felipe-translation">Show Portuguese translations</button>
+              <p class="translation" id="felipe-translation" lang="pt-BR" hidden>PT: Dollynho é o mascote do Guaraná Dolly e ficou conhecido pelos comerciais de TV, com visual e bordão marcantes — incluindo um comercial lembrado da RedeTV!. Com gorro de Papai Noel e enfeites natalinos, Felipe traz o personagem para a confraternização.</p>
+            </div>
+          </article>
+          <article class="character-card">
+            <img src="images/flavio_inri_cristo.webp" alt="Flávio vestido como Jesus em uma confraternização natalina." loading="lazy">
+            <div class="character-card-content">
+              <p class="character-label">Flávio · INRI Cristo</p>
+              <h3 lang="en">Jesus on Screen</h3>
+              <p class="character-description" lang="en">Some of the best-known productions portraying Jesus include <cite>King of Kings</cite> (1961), <cite>The Gospel According to St. Matthew</cite> (1964), the miniseries <cite>Jesus of Nazareth</cite> (1977), and <cite>The Passion of the Christ</cite> (2004).</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="flavio-translation">Show Portuguese translations</button>
+              <p class="translation" id="flavio-translation" lang="pt-BR" hidden>PT: Entre as produções mais conhecidas que retratam Jesus estão <cite>O Rei dos Reis</cite> (1961), <cite>O Evangelho segundo São Mateus</cite> (1964), a minissérie <cite>Jesus de Nazaré</cite> (1977) e <cite>A Paixão de Cristo</cite> (2004).</p>
+            </div>
+          </article>
+          <article class="character-card">
+            <img src="images/leo_duende.webp" alt="Léo vestido como um duende de Natal." loading="lazy">
+            <div class="character-card-content">
+              <p class="character-label">Léo · duende</p>
+              <h3 lang="en">Santa’s Little Helper</h3>
+              <p class="character-description" lang="en">Elves appear in European folklore and traditions. The idea of little helpers working in Santa’s workshop became popular in 19th-century stories and illustrations; Léo represents this Christmas tradition.</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="leo-translation">Show Portuguese translations</button>
+              <p class="translation" id="leo-translation" lang="pt-BR" hidden>PT: Elfos e duendes aparecem no folclore e nas tradições europeias. A ideia de pequenos ajudantes trabalhando na oficina do Papai Noel se popularizou em histórias e ilustrações do século XIX; Léo representa essa tradição natalina.</p>
+            </div>
+          </article>
+          <article class="character-card">
+            <img src="images/odilon_urso_coca_cola.webp" alt="Odilon usando uma fantasia de urso polar da Coca-Cola com gorro de Papai Noel." loading="lazy">
+            <div class="character-card-content">
+              <p class="character-label">Odilon · urso Coca-Cola</p>
+              <h3 lang="en">A Symbol of Warmth</h3>
+              <p class="character-description" lang="en">Coca-Cola’s polar bears became especially well known through the 1993 animated ad <cite>Northern Lights</cite>, in which a family of bears watches the aurora borealis. At Christmas, Odilon’s character brings to mind togetherness, generosity, and celebration.</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="odilon-translation">Show Portuguese translations</button>
+              <p class="translation" id="odilon-translation" lang="pt-BR" hidden>PT: Os ursos polares da Coca-Cola ficaram especialmente conhecidos com o anúncio animado <cite>Northern Lights</cite>, de 1993, em que uma família de ursos observa a aurora boreal. No Natal, o personagem de Odilon remete à união, à generosidade e à celebração.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz" aria-labelledby="quiz-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Lesson four · play together</p>
+            <h2 id="quiz-title">Ready for the quiz?</h2>
+          </div>
+          <p class="section-description">Play ten quick questions with your class and see the live leaderboard.</p>
+        </div>
+        <div class="quiz-callout">
+          <p>Double-click <code>start-quiz.bat</code> on the host computer, then invite players connected to the same Wi-Fi network.</p>
+          <a class="button" href="quiz.html">Open the multiplayer quiz <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
     <section class="closing" aria-labelledby="closing-title">
       <div class="wrap">
         <p class="section-kicker">That’s a wrap</p>
@@ -362,18 +492,18 @@
 
   <script>
     const letterCards = document.querySelectorAll(".letter-card");
-    const translationToggle = document.querySelector(".translation-toggle");
-    const translations = document.querySelectorAll(".translation");
+    const translationToggles = document.querySelectorAll(".translation-toggle");
 
-    translationToggle.addEventListener("click", () => {
-      const showTranslations = translationToggle.getAttribute("aria-expanded") !== "true";
-      translations.forEach((translation) => {
-        translation.hidden = !showTranslations;
+    translationToggles.forEach((translationToggle) => {
+      translationToggle.addEventListener("click", () => {
+        const showTranslation = translationToggle.getAttribute("aria-expanded") !== "true";
+        const translation = translationToggle.parentElement.querySelector(".translation");
+        translation.hidden = !showTranslation;
+        translationToggle.setAttribute("aria-expanded", String(showTranslation));
+        translationToggle.textContent = showTranslation
+          ? "Hide Portuguese translations"
+          : "Show Portuguese translations";
       });
-      translationToggle.setAttribute("aria-expanded", String(showTranslations));
-      translationToggle.textContent = showTranslations
-        ? "Hide Portuguese translations"
-        : "Show Portuguese translations";
     });
 
     letterCards.forEach((card) => {

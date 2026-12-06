@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c34">
+  <title>Class Quiz — English Tuesday</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pine: #183c34;
+      --pine-light: #285447;
+      --berry: #bd4d43;
+      --cream: #fbf8f0;
+      --paper: #fffdf8;
+      --ink: #26342f;
+      --muted: #6f7a72;
+      --line: #e8e4d9;
+      --gold: #e7b85c;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; background: var(--cream); color: var(--ink); }
+    button, input { font: inherit; }
+    a { color: inherit; }
+    .topbar { background: var(--pine); color: var(--paper); }
+    .topbar-inner { width: min(940px, calc(100% - 36px)); min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: auto; }
+    .brand { display: flex; align-items: center; gap: 10px; color: inherit; font-weight: 800; text-decoration: none; }
+    .brand-mark { color: var(--gold); font-size: 20px; }
+    .home-link { color: rgba(255,255,255,.8); font-size: 13px; font-weight: 700; text-decoration: none; }
+    main { width: min(940px, calc(100% - 36px)); margin: 0 auto; padding: 46px 0 70px; }
+    .eyebrow { margin: 0 0 10px; color: var(--berry); font-size: 11px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 0; color: var(--pine); font: 400 clamp(36px, 7vw, 58px)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+    .intro { max-width: 610px; margin: 13px 0 26px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .notice, .feedback { margin: 0 0 18px; padding: 13px 15px; border-radius: 9px; background: #f2ecdc; color: #566158; font-size: 13px; line-height: 1.6; }
+    .feedback { margin: 18px 0 0; }
+    .feedback[data-error="true"] { background: #fae9e5; color: #87392f; }
+    .panel { padding: clamp(18px, 4vw, 34px); border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 18px 50px rgba(27,55,45,.08); }
+    .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .form-card { display: grid; align-content: start; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream); }
+    .form-card h2, .stage h2 { margin: 0; color: var(--pine); font: 400 24px/1.2 Georgia, "Times New Roman", serif; }
+    .form-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 800; }
+    input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #c9d3ca; border-radius: 8px; background: white; color: var(--ink); }
+    input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .button { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 99px; background: var(--pine); color: white; cursor: pointer; font-size: 13px; font-weight: 800; }
+    .button:hover { background: var(--pine-light); }
+    .button:disabled { cursor: not-allowed; opacity: .6; }
+    .button.secondary { border: 1px solid #c9d3ca; background: var(--paper); color: var(--pine); }
+    .stage { display: grid; gap: 18px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .pin { color: var(--berry); font-size: 20px; font-weight: 900; letter-spacing: .12em; }
+    .lobby, .question-view, .results, .finished { display: grid; gap: 16px; }
+    .stage-copy { margin: 0; color: var(--muted); line-height: 1.6; }
+    .player-list, .leaderboard { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .player-list li, .leaderboard li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--cream); }
+    .player-list:empty::after { content: "Waiting for players to join…"; padding: 8px 0; color: var(--muted); font-size: 13px; }
+    .question-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; font-weight: 800; }
+    .countdown { color: var(--berry); font-size: 16px; }
+    .question-view h2 { font: 400 clamp(23px, 4vw, 32px)/1.3 Georgia, "Times New Roman", serif; }
+    .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .answer { min-height: 62px; padding: 13px 16px; border: 0; border-radius: 11px; background: var(--pine); color: white; cursor: pointer; text-align: left; font-weight: 700; transition: filter .2s ease, transform .2s ease; }
+    .answer:nth-child(2) { background: #285d78; }
+    .answer:nth-child(3) { background: #8c4a43; }
+    .answer:nth-child(4) { background: #9a6d1d; }
+    .answer:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+    .answer:disabled { cursor: default; opacity: .72; }
+    .answer[aria-pressed="true"] { outline: 3px solid var(--gold); outline-offset: 2px; opacity: 1; }
+    .answer-note, .correct-answer { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .correct-answer { color: var(--pine); font-weight: 900; }
+    .score { color: var(--berry); font-weight: 900; }
+    [hidden] { display: none !important; }
+    @media (max-width: 620px) {
+      main { padding-top: 32px; }
+      .forms, .answers { grid-template-columns: 1fr; }
+      .topbar-inner { min-height: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span> English Tuesday</a>
+      <a class="home-link" href="index.html">Back to lesson</a>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">Lesson four · play together</p>
+    <h1>Ready for the quiz?</h1>
+    <p class="intro">Ten quick questions about the lesson. Host a game and share its PIN with players on the same Wi-Fi network.</p>
+    <p class="notice" id="serverNotice">To play on several devices, double-click <code>start-quiz.bat</code> on the host computer. It opens the host page and prints the address to share with players on the same trusted Wi-Fi. Keep its window open; rooms and scores are cleared when the server closes.</p>
+    <p class="notice" id="fileNotice" role="alert" hidden>You opened this page directly from a file. Browsers block the game server from <code>file://</code> pages. Double-click <code>start-quiz.bat</code>; it starts the server and automatically opens the correct HTTP address in your browser.</p>
+    <div class="panel">
+      <div class="forms" id="quizForms">
+        <form class="form-card" id="hostForm">
+          <h2>Host a game</h2>
+          <p>Create a room, then share its six-digit PIN with your class.</p>
+          <button class="button" type="submit">Create game PIN</button>
+        </form>
+        <form class="form-card" id="joinForm">
+          <h2>Join a game</h2>
+          <label for="gamePin">Game PIN<input id="gamePin" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456" required></label>
+          <label for="playerName">Your name<input id="playerName" name="name" maxlength="24" autocomplete="nickname" placeholder="Enter your name" required></label>
+          <button class="button" type="submit">Join game</button>
+        </form>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite" hidden></p>
+      <div class="stage" id="stage" hidden>
+        <div class="toolbar">
+          <span id="roleLabel"></span>
+          <span>PIN <strong class="pin" id="pinLabel"></strong></span>
+          <button class="button secondary" id="exitButton" type="button">Exit game</button>
+        </div>
+        <div class="lobby" id="lobby" hidden>
+          <h2>Waiting room</h2>
+          <p class="stage-copy" id="lobbyMessage"></p>
+          <ul class="player-list" id="players"></ul>
+          <button class="button" id="startButton" type="button" hidden>Start the quiz</button>
+        </div>
+        <div class="question-view" id="questionView" hidden>
+          <div class="question-top"><span id="questionProgress"></span><span class="countdown" id="countdown"></span></div>
+          <h2 id="questionText"></h2>
+          <div class="answers" id="answers"></div>
+          <p class="answer-note" id="answerNote" role="status" aria-live="polite"></p>
+          <button class="button secondary" id="endButton" type="button" hidden>End question</button>
+        </div>
+        <div class="results" id="results" hidden>
+          <p class="correct-answer" id="correctAnswer"></p>
+          <h2>Leaderboard</h2>
+          <ol class="leaderboard" id="roundLeaderboard"></ol>
+          <p class="stage-copy" id="nextMessage"></p>
+          <button class="button" id="nextButton" type="button" hidden>Next question</button>
+        </div>
+        <div class="finished" id="finished" hidden>
+          <h2>Final leaderboard</h2>
+          <ol class="leaderboard" id="finalLeaderboard"></ol>
+          <p class="stage-copy">Thanks for playing!</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const questions = [
+      { question: "How many letters are in the English alphabet?", answers: ["24", "25", "26", "28"] },
+      { question: "What does ASAP mean?", answers: ["As soon as possible", "As simple as possible", "At some available place", "Ask someone about it"] },
+      { question: "What does BTW mean?", answers: ["Bring the words", "By the way", "Before the weekend", "Better than winning"] },
+      { question: "Which abbreviation means “for your information”?", answers: ["ETA", "AKA", "DIY", "FYI"] },
+      { question: "What does IDK mean?", answers: ["I don't know", "I do know", "It's definitely okay", "I don't care"] },
+      { question: "What does LOL express?", answers: ["Lots of love", "Laughing out loud", "Look over there", "Leave online later"] },
+      { question: "Which abbreviation means “do it yourself”?", answers: ["DIY", "FAQ", "TBA", "OMG"] },
+      { question: "What does RSVP ask you to do?", answers: ["Share a video", "Reply to an invitation", "Save a place", "Visit soon"] },
+      { question: "In what year was Home Alone released?", answers: ["1989", "1990", "1992", "2003"] },
+      { question: "Which movie has a magical train ride to the North Pole?", answers: ["Elf", "Klaus", "The Polar Express", "Miracle on 34th Street"] }
+    ];
+    const durationMs = 20000;
+    const byId = (id) => document.getElementById(id);
+    const ui = {
+      forms: byId("quizForms"), hostForm: byId("hostForm"), joinForm: byId("joinForm"),
+      feedback: byId("feedback"), stage: byId("stage"), role: byId("roleLabel"),
+      pin: byId("pinLabel"), exit: byId("exitButton"), lobby: byId("lobby"),
+      lobbyMessage: byId("lobbyMessage"), players: byId("players"), start: byId("startButton"),
+      questionView: byId("questionView"), progress: byId("questionProgress"),
+      countdown: byId("countdown"), questionText: byId("questionText"),
+      answers: byId("answers"), answerNote: byId("answerNote"), end: byId("endButton"),
+      results: byId("results"), correct: byId("correctAnswer"),
+      roundLeaderboard: byId("roundLeaderboard"), nextMessage: byId("nextMessage"),
+      next: byId("nextButton"), finished: byId("finished"),
+      finalLeaderboard: byId("finalLeaderboard")
+    };
+    if (location.protocol === "file:") {
+      ui.hostForm.querySelector("button").disabled = true;
+      ui.joinForm.querySelector("button").disabled = true;
+      byId("fileNotice").hidden = false;
+    }
+    let session = null;
+    let currentRoom = null;
+    let serverTimeOffset = 0;
+    let polling = false;
+    let submittingAnswer = false;
+
+    function setFeedback(message, isError) {
+      ui.feedback.textContent = message;
+      ui.feedback.hidden = !message;
+      ui.feedback.dataset.error = String(Boolean(isError));
+    }
+
+    async function request(path, data) {
+      const options = data === undefined ? {} : {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      };
+      let response;
+      try {
+        response = await fetch(path, options);
+      } catch (error) {
+        throw new Error("Cannot reach the local quiz server. On the host computer, double-click start-quiz.bat and keep its window open.");
+      }
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
+      return result;
+    }
+
+    function saveSession() {
+      localStorage.setItem("englishTuesdayQuizSession", JSON.stringify(session));
+    }
+
+    function clearSession() {
+      session = null;
+      currentRoom = null;
+      localStorage.removeItem("englishTuesdayQuizSession");
+      setFeedback("", false);
+      render();
+    }
+
+    function renderPlayers() {
+      ui.players.replaceChildren();
+      (currentRoom.players || []).forEach((player) => {
+        const item = document.createElement("li");
+        item.textContent = player.name;
+        ui.players.append(item);
+      });
+    }
+
+    function renderLeaderboard(list) {
+      list.replaceChildren();
+      (currentRoom.players || []).forEach((player, index) => {
+        const item = document.createElement("li");
+        const name = document.createElement("span");
+        const score = document.createElement("strong");
+        name.textContent = `${index + 1}. ${player.name}`;
+        score.className = "score";
+        score.textContent = `${player.score} pts`;
+        item.append(name, score);
+        list.append(item);
+      });
+    }
+
+    function renderQuestion() {
+      const questionIndex = Number(currentRoom.questionIndex);
+      const question = questions[questionIndex];
+      if (!question) return;
+      const remaining = Math.max(0, Number(currentRoom.questionStartedAt) + durationMs - (Date.now() + serverTimeOffset));
+      ui.progress.textContent = `Question ${questionIndex + 1} of ${questions.length}`;
+      ui.countdown.textContent = `${Math.ceil(remaining / 1000)} seconds`;
+      ui.questionText.textContent = question.question;
+      ui.answerNote.textContent = session.role === "host"
+        ? `${currentRoom.answerCount} of ${currentRoom.playerCount} players answered.`
+        : currentRoom.hasAnswered
+          ? "Answer submitted! Wait for the results."
+          : remaining === 0
+            ? "Time is up. Wait for the results."
+            : "Choose one answer before the timer ends.";
+      ui.answers.replaceChildren();
+      if (session.role === "player") {
+        question.answers.forEach((answer, answerIndex) => {
+          const button = document.createElement("button");
+          button.className = "answer";
+          button.type = "button";
+          button.textContent = answer;
+          button.disabled = currentRoom.hasAnswered || remaining === 0 || submittingAnswer;
+          button.setAttribute("aria-pressed", String(currentRoom.hasAnswered && currentRoom.selectedChoice === answerIndex));
+          button.addEventListener("click", () => submitAnswer(questionIndex, answerIndex));
+          ui.answers.append(button);
+        });
+      }
+      ui.end.hidden = session.role !== "host";
+    }
+
+    function render() {
+      const active = Boolean(session);
+      ui.forms.hidden = active;
+      ui.stage.hidden = !active;
+      if (!active || !currentRoom) return;
+      ui.pin.textContent = session.code;
+      ui.role.textContent = session.role === "host" ? "Host" : `Playing as ${session.name}`;
+      ui.lobby.hidden = currentRoom.status !== "lobby";
+      ui.questionView.hidden = currentRoom.status !== "question";
+      ui.results.hidden = currentRoom.status !== "results";
+      ui.finished.hidden = currentRoom.status !== "finished";
+
+      if (currentRoom.status === "lobby") {
+        renderPlayers();
+        ui.lobbyMessage.textContent = session.role === "host"
+          ? "Share this PIN with your class. Start when everyone has joined."
+          : "You are in! Wait for the host to start the quiz.";
+        ui.start.hidden = session.role !== "host";
+        ui.start.disabled = currentRoom.playerCount === 0;
+      }
+      if (currentRoom.status === "question") renderQuestion();
+      if (currentRoom.status === "results" || currentRoom.status === "finished") {
+        const questionIndex = Number(currentRoom.questionIndex);
+        const question = questions[questionIndex];
+        ui.correct.textContent = question
+          ? `Question ${questionIndex + 1}: ${question.answers[currentRoom.correctAnswer]}`
+          : "";
+        ui.nextMessage.textContent = session.role === "host"
+          ? "Ready for the next question?"
+          : "The host will continue shortly.";
+        ui.next.hidden = session.role !== "host" || currentRoom.status === "finished";
+        ui.next.textContent = questionIndex + 1 === questions.length ? "Show final ranking" : "Next question";
+        renderLeaderboard(ui.roundLeaderboard);
+        renderLeaderboard(ui.finalLeaderboard);
+      }
+    }
+
+    async function poll() {
+      if (!session || polling) return;
+      polling = true;
+      try {
+        const viewer = session.playerId ? `?viewer=${encodeURIComponent(session.playerId)}` : "";
+        currentRoom = await request(`/api/rooms/${session.code}${viewer}`);
+        serverTimeOffset = Number(currentRoom.serverNow) - Date.now();
+        render();
+      } catch (error) {
+        setFeedback(`Connection problem: ${error.message}`, true);
+      } finally {
+        polling = false;
+      }
+    }
+
+    async function withBusyButton(button, action) {
+      button.disabled = true;
+      try {
+        await action();
+      } catch (error) {
+        setFeedback(error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    ui.hostForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const button = ui.hostForm.querySelector("button");
+      withBusyButton(button, async () => {
+        const room = await request("/api/rooms", {});
+        session = { code: room.code, role: "host", hostToken: room.hostToken };
+        saveSession();
+        setFeedback("", false);
+        await poll();
+      });
+    });
+
+    ui.joinForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const button = ui.joinForm.querySelector("button");
+      withBusyButton(button, async () => {
+        const code = ui.joinForm.elements.pin.value.trim();
+        const name = ui.joinForm.elements.name.value.trim().slice(0, 24);
+        if (!/^[0-9]{6}$/.test(code) || !name) throw new Error("Enter a six-digit PIN and your name.");
+        const player = await request(`/api/rooms/${code}/join`, { name });
+        session = { code, role: "player", name: player.name, playerId: player.playerId };
+        saveSession();
+        setFeedback("", false);
+        await poll();
+      });
+    });
+
+    async function hostAction(action) {
+      await request(`/api/rooms/${session.code}/${action}`, { hostToken: session.hostToken });
+      await poll();
+    }
+
+    ui.start.addEventListener("click", () => withBusyButton(ui.start, () => hostAction("start")));
+    ui.end.addEventListener("click", () => withBusyButton(ui.end, () => hostAction("end")));
+    ui.next.addEventListener("click", () => withBusyButton(ui.next, () => hostAction("next")));
+    ui.exit.addEventListener("click", clearSession);
+
+    async function submitAnswer(questionIndex, choice) {
+      if (submittingAnswer || !session) return;
+      submittingAnswer = true;
+      renderQuestion();
+      try {
+        await request(`/api/rooms/${session.code}/answer`, {
+          playerId: session.playerId,
+          questionIndex,
+          choice
+        });
+        await poll();
+      } catch (error) {
+        setFeedback(error.message, true);
+      } finally {
+        submittingAnswer = false;
+        render();
+      }
+    }
+
+    try {
+      const savedSession = localStorage.getItem("englishTuesdayQuizSession");
+      if (savedSession) {
+        session = JSON.parse(savedSession);
+        if (!session || !/^[0-9]{6}$/.test(session.code) || !["host", "player"].includes(session.role)) {
+          clearSession();
+        } else {
+          render();
+          poll();
+        }
+      }
+    } catch (error) {
+      clearSession();
+      setFeedback(`Could not restore the previous game: ${error.message}`, true);
+    }
+
+    window.setInterval(() => {
+      if (session) {
+        if (currentRoom && currentRoom.status === "question") renderQuestion();
+        poll();
+      }
+    }, 750);
+  </script>
+</body>
+</html>
