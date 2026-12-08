@@ -139,9 +139,12 @@
     .acronym-card p { margin: 0; color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.5; }
     .acronym-card .translation { margin-top: 5px; color: var(--pine-light); font-size: 14px; font-weight: 600; }
     .acronym-card small { display: block; margin-top: 9px; color: var(--muted); font-size: 13px; line-height: 1.55; }
-    .translation-toggle, .character-image-toggle { width: 100%; margin: 10px 0 0; padding: 8px 10px; border: 1px solid #c9d3ca; border-radius: 99px; background: var(--paper); color: var(--pine); cursor: pointer; font-size: 13px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
-    .translation-toggle:hover, .character-image-toggle:hover { transform: translateY(-1px); background: #edf2eb; }
-    .translation-toggle:focus-visible, .character-image-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .acronym-speak { margin-top: 12px; padding: 6px 10px; border: 1px solid #c9d3ca; border-radius: 99px; background: var(--paper); color: var(--pine); cursor: pointer; font-size: 11px; font-weight: 800; }
+    .acronym-speak:hover { background: #edf2eb; }
+    .acronym-speak:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .translation-toggle { width: 100%; margin: 10px 0 0; padding: 8px 10px; border: 1px solid #c9d3ca; border-radius: 99px; background: var(--paper); color: var(--pine); cursor: pointer; font-size: 13px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
+    .translation-toggle:hover { transform: translateY(-1px); background: #edf2eb; }
+    .translation-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     [hidden] { display: none !important; }
     .say-it { margin-top: 24px; padding: 17px 20px; border-left: 3px solid var(--gold); background: #f2ecdc; color: #566158; font-size: 12px; line-height: 1.7; }
     .say-it strong { color: var(--pine); }
@@ -158,15 +161,19 @@
       counter-increment: movies;
       min-height: 92px;
       display: grid;
-      grid-template-columns: 39px 1fr auto;
+      grid-template-columns: 39px 68px minmax(0, 1fr) auto;
       align-items: center;
-      gap: 15px;
+      gap: 12px;
       border-top: 1px solid rgba(255,255,255,.15);
     }
     .movie::before { content: counter(movies, decimal-leading-zero); color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-size: 18px; }
+    .movie-poster { display: block; width: 68px; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 6px; background: rgba(255,255,255,.08); }
+    .movie-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .movie h3 { margin: 0 0 5px; font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 400; }
     .movie p { margin: 0; color: rgba(255,255,255,.57); font-size: 11px; }
     .movie-year { color: rgba(255,255,255,.54); font-size: 11px; }
+    .movie-attribution { margin: 18px 0 0; color: rgba(255,255,255,.54); font-size: 10px; text-align: right; }
+    .movie-attribution a { color: var(--gold); }
     .movie-prompt { margin-top: 29px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; color: rgba(255,255,255,.76); font-size: 12px; line-height: 1.7; }
     .movie-prompt strong { color: var(--gold); }
 
@@ -179,6 +186,11 @@
     .character-card h3 { margin: 0 0 9px; color: var(--pine); font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 400; }
     .character-card-content > .character-description { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
     .character-card-content > p.translation { margin: 9px 0 0; color: var(--pine-light); font-size: 13px; font-weight: 600; line-height: 1.7; }
+    .character-card.adilson-card { grid-column: 1; }
+    .character-card.khalifa-card { grid-column: 2; }
+    .character-image-toggle { width: 100%; margin: 10px 0 0; padding: 8px 10px; border: 1px solid #c9d3ca; border-radius: 99px; background: var(--paper); color: var(--pine); cursor: pointer; font-size: 13px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
+    .character-image-toggle:hover { transform: translateY(-1px); background: #edf2eb; }
+    .character-image-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
     .closing { padding-block: 70px; text-align: center; background: #f2ecdc; }
     .closing .section-kicker { margin-bottom: 14px; }
@@ -187,6 +199,8 @@
     footer { padding-block: 22px; background: var(--paper); color: var(--muted); font-size: 11px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 12px; }
     .footer-inner span:last-child { color: var(--berry); }
+    .tmdb-credit { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 10px; line-height: 1.6; }
+    .tmdb-credit img { display: block; width: 82px; height: auto; }
 
     @media (max-width: 760px) {
       .hero { min-height: 530px; }
@@ -201,6 +215,8 @@
       .section-description { max-width: 520px; }
       .movie-list { gap: 0 22px; }
       .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .character-card.adilson-card,
+      .character-card.khalifa-card { grid-column: auto; }
     }
     @media (max-width: 520px) {
       .wrap { width: min(100% - 32px, 1120px); }
@@ -342,18 +358,18 @@
           <p class="section-description">These common abbreviations pop up in messages, chats, and everyday conversation.</p>
         </div>
         <div class="acronym-grid">
-          <article class="acronym-card"><h3>ASAP</h3><p>As soon as possible</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: O mais rápido possível</p><small>“Can you send me the address ASAP?”</small></article>
-          <article class="acronym-card"><h3>BTW</h3><p>By the way</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: A propósito</p><small>“BTW, I loved that movie!”</small></article>
-          <article class="acronym-card"><h3>FYI</h3><p>For your information</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Para sua informação</p><small>“FYI, the party starts at seven.”</small></article>
-          <article class="acronym-card"><h3>IDK</h3><p>I don’t know</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Não sei</p><small>“IDK what to watch tonight.”</small></article>
-          <article class="acronym-card"><h3>LOL</h3><p>Laughing out loud</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Rindo muito (similar to “kkkk”)</p><small>Used in a message to show something is funny.</small></article>
-          <article class="acronym-card"><h3>OMG</h3><p>Oh my God</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Meu Deus!</p><small>An informal way to show surprise or excitement.</small></article>
-          <article class="acronym-card"><h3>DIY</h3><p>Do it yourself</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Faça você mesmo</p><small>“We made a DIY wreath for the front door.”</small></article>
-          <article class="acronym-card"><h3>RSVP</h3><p>Please respond</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Favor confirmar presença</p><small>From French “Répondez s’il vous plaît”; reply to an invitation.</small></article>
-          <article class="acronym-card"><h3>AKA</h3><p>Also known as</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Também conhecido como</p><small>“The film is AKA ‘The Christmas classic.’”</small></article>
-          <article class="acronym-card"><h3>FAQ</h3><p>Frequently asked questions</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Perguntas frequentes</p><small>A list of questions people often ask.</small></article>
-          <article class="acronym-card"><h3>ETA</h3><p>Estimated time of arrival</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Previsão de chegada</p><small>“What’s your ETA? We saved you a seat.”</small></article>
-          <article class="acronym-card"><h3>TBA</h3><p>To be announced</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: A ser anunciado</p><small>The details haven’t been shared yet.</small></article>
+          <article class="acronym-card"><h3>ASAP</h3><p>As soon as possible</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: O mais rápido possível</p><small>“Can you send me the address ASAP?”</small><button class="acronym-speak" type="button" aria-label="Listen to ASAP and its meaning">Listen</button></article>
+          <article class="acronym-card"><h3>BTW</h3><p>By the way</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: A propósito</p><small>“BTW, I loved that movie!”</small><button class="acronym-speak" type="button" aria-label="Listen to BTW and its meaning">Listen</button></article>
+          <article class="acronym-card"><h3>FYI</h3><p>For your information</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Para sua informação</p><small>“FYI, the party starts at seven.”</small><button class="acronym-speak" type="button" aria-label="Listen to FYI and its meaning">Listen</button></article>
+          <article class="acronym-card"><h3>IDK</h3><p>I don’t know</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Não sei</p><small>“IDK what to watch tonight.”</small><button class="acronym-speak" type="button" aria-label="Listen to IDK and its meaning">Listen</button></article>
+          <article class="acronym-card"><h3>LOL</h3><p>Laughing out loud</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Rindo muito (similar to “kkkk”)</p><small>Used in a message to show something is funny.</small><button class="acronym-speak" type="button" aria-label="Listen to LOL and its meaning">Listen</button></article>
+          <article class="acronym-card"><h3>OMG</h3><p>Oh my God</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Meu Deus!</p><small>An informal way to show surprise or excitement.</small><button class="acronym-speak" type="button" aria-label="Listen to OMG and its meaning">Listen</button></article>
+          <article class="acronym-card"><h3>DIY</h3><p>Do it yourself</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Faça você mesmo</p><small>“We made a DIY wreath for the front door.”</small><button class="acronym-speak" type="button" aria-label="Listen to DIY and its meaning">Listen</button></article>
+          <article class="acronym-card"><h3>RSVP</h3><p>Please respond</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Favor confirmar presença</p><small>From French “Répondez s’il vous plaît”; reply to an invitation.</small><button class="acronym-speak" type="button" aria-label="Listen to RSVP and its meaning">Listen</button></article>
+          <article class="acronym-card"><h3>AKA</h3><p>Also known as</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Também conhecido como</p><small>“The film is AKA ‘The Christmas classic.’”</small><button class="acronym-speak" type="button" aria-label="Listen to AKA and its meaning">Listen</button></article>
+          <article class="acronym-card"><h3>FAQ</h3><p>Frequently asked questions</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Perguntas frequentes</p><small>A list of questions people often ask.</small><button class="acronym-speak" type="button" aria-label="Listen to FAQ and its meaning">Listen</button></article>
+          <article class="acronym-card"><h3>ETA</h3><p>Estimated time of arrival</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: Previsão de chegada</p><small>“What’s your ETA? We saved you a seat.”</small><button class="acronym-speak" type="button" aria-label="Listen to ETA and its meaning">Listen</button></article>
+          <article class="acronym-card"><h3>TBA</h3><p>To be announced</p><button class="translation-toggle" type="button" aria-expanded="false">Show Portuguese translations</button><p class="translation" lang="pt-BR" hidden>PT: A ser anunciado</p><small>The details haven’t been shared yet.</small><button class="acronym-speak" type="button" aria-label="Listen to TBA and its meaning">Listen</button></article>
         </div>
         <div class="say-it"><strong>Quick note:</strong> Some are spoken as words (like “LOL”), while others are read letter by letter (like “ASAP”). Most are informal, so save them for friendly messages rather than formal writing.</div>
       </div>
@@ -369,149 +385,150 @@
           <p class="section-description">Ten much-loved holiday picks for your next cozy movie night. Pick one and tell us what you think!</p>
         </div>
         <div class="movie-list">
-          <article class="movie"><div><h3>It’s a Wonderful Life</h3><p>A heartfelt classic about community and second chances.</p></div><span class="movie-year">1946</span></article>
-          <article class="movie"><div><h3>Home Alone</h3><p>A kid defends his house with a little holiday ingenuity.</p></div><span class="movie-year">1990</span></article>
-          <article class="movie"><div><h3>Elf</h3><p>A cheerful misfit brings North Pole spirit to New York.</p></div><span class="movie-year">2003</span></article>
-          <article class="movie"><div><h3>The Muppet Christmas Carol</h3><p>Charles Dickens’s classic, with a lovable Muppet twist.</p></div><span class="movie-year">1992</span></article>
-          <article class="movie"><div><h3>Miracle on 34th Street</h3><p>A department-store Santa inspires a little belief.</p></div><span class="movie-year">1947</span></article>
-          <article class="movie"><div><h3>The Polar Express</h3><p>A magical train ride to the North Pole on Christmas Eve.</p></div><span class="movie-year">2004</span></article>
-          <article class="movie"><div><h3>National Lampoon’s Christmas Vacation</h3><p>One family’s very chaotic attempt at a perfect Christmas.</p></div><span class="movie-year">1989</span></article>
-          <article class="movie"><div><h3>Love Actually</h3><p>Several stories of love come together in London at Christmas.</p></div><span class="movie-year">2003</span></article>
-          <article class="movie"><div><h3>The Nightmare Before Christmas</h3><p>Halloween Town’s Pumpkin King discovers Christmas.</p></div><span class="movie-year">1993</span></article>
-          <article class="movie"><div><h3>Klaus</h3><p>An unlikely friendship helps bring kindness to a cold town.</p></div><span class="movie-year">2019</span></article>
+          <article class="movie"><a class="movie-poster" href="https://www.themoviedb.org/movie/1585-it-s-a-wonderful-life" target="_blank" rel="noopener noreferrer"><img src="https://media.themoviedb.org/t/p/w342/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg" alt="Poster for It’s a Wonderful Life" loading="lazy" decoding="async"></a><div><h3>It’s a Wonderful Life</h3><p>A heartfelt classic about community and second chances.</p></div><span class="movie-year">1946</span></article>
+          <article class="movie"><a class="movie-poster" href="https://www.themoviedb.org/movie/771-home-alone" target="_blank" rel="noopener noreferrer"><img src="https://media.themoviedb.org/t/p/w342/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg" alt="Poster for Home Alone" loading="lazy" decoding="async"></a><div><h3>Home Alone</h3><p>A kid defends his house with a little holiday ingenuity.</p></div><span class="movie-year">1990</span></article>
+          <article class="movie"><a class="movie-poster" href="https://www.themoviedb.org/movie/10719-elf" target="_blank" rel="noopener noreferrer"><img src="https://media.themoviedb.org/t/p/w342/oOleziEempUPu96jkGs0Pj6tKxj.jpg" alt="Poster for Elf" loading="lazy" decoding="async"></a><div><h3>Elf</h3><p>A cheerful misfit brings North Pole spirit to New York.</p></div><span class="movie-year">2003</span></article>
+          <article class="movie"><a class="movie-poster" href="https://www.themoviedb.org/movie/10437-the-muppet-christmas-carol" target="_blank" rel="noopener noreferrer"><img src="https://media.themoviedb.org/t/p/w342/ssrV29QSVVJuemBHho0Qx7pFYak.jpg" alt="Poster for The Muppet Christmas Carol" loading="lazy" decoding="async"></a><div><h3>The Muppet Christmas Carol</h3><p>Charles Dickens’s classic, with a lovable Muppet twist.</p></div><span class="movie-year">1992</span></article>
+          <article class="movie"><a class="movie-poster" href="https://www.themoviedb.org/movie/11881-miracle-on-34th-street" target="_blank" rel="noopener noreferrer"><img src="https://media.themoviedb.org/t/p/w342/vehuIm3y6BeMI7mYjxzaA1H8M0k.jpg" alt="Poster for Miracle on 34th Street" loading="lazy" decoding="async"></a><div><h3>Miracle on 34th Street</h3><p>A department-store Santa inspires a little belief.</p></div><span class="movie-year">1947</span></article>
+          <article class="movie"><a class="movie-poster" href="https://www.themoviedb.org/movie/5255-the-polar-express" target="_blank" rel="noopener noreferrer"><img src="https://media.themoviedb.org/t/p/w342/eOoCzH0MqeGr2taUZO4SwG416PF.jpg" alt="Poster for The Polar Express" loading="lazy" decoding="async"></a><div><h3>The Polar Express</h3><p>A magical train ride to the North Pole on Christmas Eve.</p></div><span class="movie-year">2004</span></article>
+          <article class="movie"><a class="movie-poster" href="https://www.themoviedb.org/movie/5825-national-lampoon-s-christmas-vacation" target="_blank" rel="noopener noreferrer"><img src="https://media.themoviedb.org/t/p/w342/oat42hUw8XzKYUmfy0YLAxYd484.jpg" alt="Poster for National Lampoon’s Christmas Vacation" loading="lazy" decoding="async"></a><div><h3>National Lampoon’s Christmas Vacation</h3><p>One family’s very chaotic attempt at a perfect Christmas.</p></div><span class="movie-year">1989</span></article>
+          <article class="movie"><a class="movie-poster" href="https://www.themoviedb.org/movie/508-love-actually" target="_blank" rel="noopener noreferrer"><img src="https://media.themoviedb.org/t/p/w342/7QPeVsr9rcFU9Gl90yg0gTOTpVv.jpg" alt="Poster for Love Actually" loading="lazy" decoding="async"></a><div><h3>Love Actually</h3><p>Several stories of love come together in London at Christmas.</p></div><span class="movie-year">2003</span></article>
+          <article class="movie"><a class="movie-poster" href="https://www.themoviedb.org/movie/9479-the-nightmare-before-christmas" target="_blank" rel="noopener noreferrer"><img src="https://media.themoviedb.org/t/p/w342/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg" alt="Poster for The Nightmare Before Christmas" loading="lazy" decoding="async"></a><div><h3>The Nightmare Before Christmas</h3><p>Halloween Town’s Pumpkin King discovers Christmas.</p></div><span class="movie-year">1993</span></article>
+          <article class="movie"><a class="movie-poster" href="https://www.themoviedb.org/movie/508965-klaus" target="_blank" rel="noopener noreferrer"><img src="https://media.themoviedb.org/t/p/w342/q125RHUDgR4gjwh1QkfYuJLYkL.jpg" alt="Poster for Klaus" loading="lazy" decoding="async"></a><div><h3>Klaus</h3><p>An unlikely friendship helps bring kindness to a cold town.</p></div><span class="movie-year">2019</span></article>
         </div>
+        <p class="movie-attribution">Movie posters provided by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">The Movie Database (TMDB)</a>.</p>
         <div class="movie-prompt"><strong>Pair up &amp; practice:</strong> “My favorite Christmas movie is ___ because ___.” &nbsp;·&nbsp; “I’d recommend ___ to someone who likes ___.”</div>
       </div>
     </section>
 
-    <section class="section characters-section" id="characters" aria-labelledby="characters-title" lang="en">
+    <section class="section characters-section" id="characters" aria-labelledby="characters-title" lang="pt-BR">
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Character board</p>
-            <h2 id="characters-title">Christmas Relevant Characters</h2>
+            <p class="section-kicker">Quadro de personagens</p>
+            <h2 id="characters-title">Curiosidades de Natal.</h2>
           </div>
-          <p class="section-description">Discover the holiday stories and references behind the characters in our class.</p>
+          <p class="section-description">Conheça as histórias e referências natalinas por trás dos personagens da turma.</p>
         </div>
         <div class="character-grid">
           <article class="character-card">
-            <img src="images/alek_rudolph.webp" alt="Alek dressed as Rudolph the reindeer, with a red nose and antlers." loading="lazy">
+            <img src="images/alek_rudolph.webp" alt="Alek fantasiado de rena Rudolph, com nariz vermelho e chifres." loading="lazy">
             <div class="character-card-content">
               <p class="character-label">Alek · Rudolph</p>
               <h3 lang="en">Rudolph, the Red-Nosed Reindeer</h3>
-              <p class="character-description" lang="en">Rudolph was created by Robert L. May in 1939 for a Christmas booklet commissioned by the Montgomery Ward department store. His story became even more famous through the 1964 stop-motion TV special <cite>Rudolph the Red-Nosed Reindeer</cite>. Alek and Rudolph will always light up our Christmas with their bright red noses.</p>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="alek-character-translation">Show Portuguese translation</button>
-              <p class="translation" id="alek-character-translation" lang="pt-BR" hidden>PT: Rudolph foi criado por Robert L. May em 1939 para um livreto de Natal encomendado pela loja de departamentos Montgomery Ward. Sua história ficou ainda mais famosa com o especial de TV em stop motion <cite>Rudolph the Red-Nosed Reindeer</cite>, de 1964. Alek e Rudolph sempre iluminarão nosso Natal com seus narizes vermelhos brilhantes.</p>
+              <p class="character-description" lang="en">Rudolph was created by Robert L. May in 1939 for a Christmas booklet commissioned by the Montgomery Ward department store. His story became even more famous through the 1964 stop-motion TV special <cite>Rudolph the Red-Nosed Reindeer</cite>.</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="alek-translation">Show Portuguese translations</button>
+              <p class="translation" id="alek-translation" lang="pt-BR" hidden>PT: Rudolph, a rena do nariz vermelho, foi criado por Robert L. May em 1939 para um livreto de Natal encomendado pela loja Montgomery Ward. A história ficou ainda mais famosa com o especial de TV em stop motion <cite>Rudolph the Red-Nosed Reindeer</cite>, de 1964.</p>
             </div>
           </article>
           <article class="character-card">
-            <img src="images/caio_boneco_de_neve.gif" alt="Caio dressed as a snowman." loading="lazy">
+            <img src="images/caio_boneco_de_neve.gif" alt="Caio caracterizado como um boneco de neve." loading="lazy">
             <div class="character-card-content">
-              <p class="character-label">Caio · Snowman</p>
-              <h3 lang="en">Warm Inside and Out</h3>
-              <p class="character-description" lang="en">A snowman may look cold outside, but Caio represents warmth, kindness, and cheerful company. <cite>Frosty the Snowman</cite> became a Christmas pop-culture favorite after the 1950 song inspired the 1969 animated TV special.</p>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="caio-character-translation">Show Portuguese translation</button>
-              <p class="translation" id="caio-character-translation" lang="pt-BR" hidden>PT: Um boneco de neve pode parecer frio por fora, mas Caio representa calor, gentileza e uma companhia alegre. <cite>Frosty the Snowman</cite> se tornou um clássico da cultura pop natalina depois que a canção de 1950 inspirou o especial animado de TV de 1969.</p>
+              <p class="character-label">Caio · boneco de neve</p>
+              <h3 lang="en">A Winter Classic</h3>
+              <p class="character-description" lang="en">Building snowmen is an old winter pastime, especially in colder parts of Europe. The figure became famous in pop culture through <cite>Frosty the Snowman</cite>: the 1950 song inspired an animated TV special in 1969.</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="caio-translation">Show Portuguese translations</button>
+              <p class="translation" id="caio-translation" lang="pt-BR" hidden>PT: Fazer bonecos de neve é um antigo passatempo de inverno, especialmente nas regiões mais frias da Europa. A figura ficou famosa na cultura pop com <cite>Frosty the Snowman</cite>: a canção de 1950 inspirou um especial animado de TV em 1969.</p>
             </div>
           </article>
           <article class="character-card">
-            <img id="felipe-character-image" src="images/felipe_dolynho.webp" alt="Felipe wearing a holiday costume inspired by the Dollynho mascot." loading="lazy">
+            <img id="felipe-character-image" src="images/felipe_dolynho.webp" alt="Felipe usando uma fantasia natalina do mascote Dollynho." loading="lazy">
             <div class="character-card-content">
               <p class="character-label">Felipe · Dollynho</p>
-              <h3 lang="en">The Holiday Mascot</h3>
-              <p class="character-description" lang="en">Dollynho is a cheerful, memorable mascot, and Felipe’s holiday costume brings that playful character to Christmas. Sometimes the best reason to choose a character is simply: out of ideas, Dollynho fits the party! But Pequetito is better than Dolly!</p>
+              <h3 lang="en">The Mascot in Holiday Spirit</h3>
+              <p class="character-description" lang="en">Dollynho is the mascot of Guaraná Dolly and became well known through TV commercials, with a memorable look and catchphrase—including an ad remembered from RedeTV!. With a Santa hat and Christmas decorations, Felipe brings the character to the holiday party.</p>
               <button class="character-image-toggle" id="pequetito-toggle" type="button" aria-pressed="false">Show Pequetito</button>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="felipe-character-translation">Show Portuguese translation</button>
-              <p class="translation" id="felipe-character-translation" lang="pt-BR" hidden>PT: Dollynho é um mascote alegre e marcante, e a fantasia natalina de Felipe traz esse personagem divertido para o Natal. Às vezes, o melhor motivo para escolher um personagem é simplesmente: sem ideias, Dollynho combina com a festa!</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="felipe-translation">Show Portuguese translations</button>
+              <p class="translation" id="felipe-translation" lang="pt-BR" hidden>PT: Dollynho é o mascote do Guaraná Dolly e ficou conhecido pelos comerciais de TV, com visual e bordão marcantes — incluindo um comercial lembrado da RedeTV!. Com gorro de Papai Noel e enfeites natalinos, Felipe traz o personagem para a confraternização.</p>
             </div>
           </article>
           <article class="character-card">
-            <img src="images/flavio_inri_cristo.webp" alt="Flávio dressed as Jesus at a Christmas celebration." loading="lazy">
+            <img src="images/flavio_inri_cristo.webp" alt="Flávio vestido como Jesus em uma confraternização natalina." loading="lazy">
             <div class="character-card-content">
               <p class="character-label">Flávio · INRI Cristo</p>
-              <h3 lang="en">Flávio Looks Like Jesus</h3>
-              <p class="character-description" lang="en">Flávio’s costume and appearance are a playful reminder of Jesus, one of the central figures of Christmas. Jesus has been portrayed in productions such as <cite>Jesus of Nazareth</cite> (1977) and <cite>The Passion of the Christ</cite> (2004).</p>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="flavio-character-translation">Show Portuguese translation</button>
-              <p class="translation" id="flavio-character-translation" lang="pt-BR" hidden>PT: A fantasia e a aparência de Flávio lembram Jesus de forma divertida — uma das figuras centrais do Natal. Jesus foi retratado em produções como <cite>Jesus de Nazaré</cite> (1977) e <cite>A Paixão de Cristo</cite> (2004).</p>
+              <h3 lang="en">Jesus on Screen</h3>
+              <p class="character-description" lang="en">Some of the best-known productions portraying Jesus include <cite>King of Kings</cite> (1961), <cite>The Gospel According to St. Matthew</cite> (1964), the miniseries <cite>Jesus of Nazareth</cite> (1977), and <cite>The Passion of the Christ</cite> (2004).</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="flavio-translation">Show Portuguese translations</button>
+              <p class="translation" id="flavio-translation" lang="pt-BR" hidden>PT: Entre as produções mais conhecidas que retratam Jesus estão <cite>O Rei dos Reis</cite> (1961), <cite>O Evangelho segundo São Mateus</cite> (1964), a minissérie <cite>Jesus de Nazaré</cite> (1977) e <cite>A Paixão de Cristo</cite> (2004).</p>
             </div>
           </article>
           <article class="character-card">
-            <img src="images/leo_duende.webp" alt="Léo dressed as a Christmas elf." loading="lazy">
+            <img src="images/leo_duende.webp" alt="Léo vestido como um duende de Natal." loading="lazy">
             <div class="character-card-content">
-              <p class="character-label">Léo · Elf</p>
+              <p class="character-label">Léo · duende</p>
               <h3 lang="en">Santa’s Little Helper</h3>
-              <p class="character-description" lang="en">Elves are Santa’s cheerful little helpers in Christmas stories and folklore. Léo represents the elf because he is small and brings the playful energy of the workshop to the holiday celebration.</p>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="leo-character-translation">Show Portuguese translation</button>
-              <p class="translation" id="leo-character-translation" lang="pt-BR" hidden>PT: Nas histórias e no folclore natalino, os elfos são os pequenos e alegres ajudantes do Papai Noel. Léo representa o elfo por ser pequeno e trazer a energia divertida da oficina para a celebração.</p>
+              <p class="character-description" lang="en">Elves appear in European folklore and traditions. The idea of little helpers working in Santa’s workshop became popular in 19th-century stories and illustrations; Léo represents this Christmas tradition.</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="leo-translation">Show Portuguese translations</button>
+              <p class="translation" id="leo-translation" lang="pt-BR" hidden>PT: Elfos e duendes aparecem no folclore e nas tradições europeias. A ideia de pequenos ajudantes trabalhando na oficina do Papai Noel se popularizou em histórias e ilustrações do século XIX; Léo representa essa tradição natalina.</p>
             </div>
           </article>
           <article class="character-card">
-            <img src="images/odilon_urso.gif" alt="Odilon dressed as the Volibear champion from League of Legends." loading="lazy">
+            <img src="images/odilon_urso_coca_cola.webp" alt="Odilon usando uma fantasia de urso polar da Coca-Cola com gorro de Papai Noel." loading="lazy">
             <div class="character-card-content">
-              <p class="character-label">Odilon · Volibear</p>
-              <h3 lang="en">A League of Legends Champion</h3>
-              <p class="character-description" lang="en">Odilon chose Volibear, the powerful ursine champion from <cite>League of Legends</cite>. Just like Odilon remembers the game, Volibear is remembered for his strength, thunder, and fierce protective spirit.</p>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="odilon-character-translation">Show Portuguese translation</button>
-              <p class="translation" id="odilon-character-translation" lang="pt-BR" hidden>PT: Odilon escolheu Volibear, o poderoso campeão ursino de <cite>League of Legends</cite>. Assim como Odilon se lembra do jogo, Volibear é lembrado por sua força, seus trovões e seu espírito ferozmente protetor.</p>
+              <p class="character-label">Odilon · urso Coca-Cola</p>
+              <h3 lang="en">A Symbol of Warmth</h3>
+              <p class="character-description" lang="en">Coca-Cola’s polar bears became especially well known through the 1993 animated ad <cite>Northern Lights</cite>, in which a family of bears watches the aurora borealis. At Christmas, Odilon’s character brings to mind togetherness, generosity, and celebration.</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="odilon-translation">Show Portuguese translations</button>
+              <p class="translation" id="odilon-translation" lang="pt-BR" hidden>PT: Os ursos polares da Coca-Cola ficaram especialmente conhecidos com o anúncio animado <cite>Northern Lights</cite>, de 1993, em que uma família de ursos observa a aurora boreal. No Natal, o personagem de Odilon remete à união, à generosidade e à celebração.</p>
             </div>
           </article>
           <article class="character-card">
-            <img src="images/luisinho_biscoito.gif" alt="Luisinho dressed as a gingerbread cookie." loading="lazy">
+            <img src="images/harrison_circulinho.png" alt="Harrison dentro de um ônibus Circulinho decorado para o Natal." loading="lazy">
+            <div class="character-card-content">
+              <p class="character-label">Harrison · Circulinho</p>
+              <h3 lang="en">A Classic Ride in Christmas Spirit</h3>
+              <p class="character-description" lang="en">The Circulinho is a classic bus remembered by the community of Poços de Caldas, representing a familiar part of the city’s public transportation history. Once operated by a local transport company, this iconic little bus now gets a Christmas makeover. With festive decorations, sparkling lights and a Santa hat, Harrison brings this beloved piece of local nostalgia back to life for the holiday season.</p>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="harrison-translation">Show Portuguese translations</button>
+              <p class="translation" id="harrison-translation" lang="pt-BR" hidden>PT: Uma viagem clássica em clima de Natal<br><br>O Circulinho é um ônibus clássico lembrado pela comunidade de Poços de Caldas, representando uma parte marcante da história do transporte público da cidade. Operado por uma antiga empresa de transporte local, esse icônico ônibus ganha uma transformação natalina. Com enfeites festivos, luzes brilhantes e gorro de Papai Noel, Harrison traz de volta essa querida lembrança da cidade para celebrar o Natal.</p>
+            </div>
+          </article>
+          <article class="character-card">
+            <img src="images/luisinho_biscoito.gif" alt="Luisinho caracterizado como um biscoito de gengibre." loading="lazy">
             <div class="character-card-content">
               <p class="character-label">Luisinho · Gingerbread Cookie</p>
               <h3 lang="en">Sweet as a Gingerbread Cookie</h3>
               <p class="character-description" lang="en">Luisinho is as sweet as a gingerbread cookie. Gingerbread has been a popular Christmas treat for centuries, and gingerbread houses became especially famous after stories about edible homes inspired festive decorations.</p>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="luisinho-character-translation">Show Portuguese translation</button>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="luisinho-character-translation">Show Portuguese translations</button>
               <p class="translation" id="luisinho-character-translation" lang="pt-BR" hidden>PT: Luisinho é doce como um biscoito de gengibre. O pão de gengibre é uma guloseima popular no Natal há séculos, e as casas de gengibre ficaram especialmente famosas com histórias sobre casas comestíveis que inspiraram decorações festivas.</p>
             </div>
           </article>
           <article class="character-card">
-            <img src="images/bacana.gif" alt="Bacana dressed for a martial arts lesson at Christmas." loading="lazy">
+            <img src="images/bacana.gif" alt="Bacana caracterizado para uma aula de artes marciais no Natal." loading="lazy">
             <div class="character-card-content">
               <p class="character-label">Bacana · Martial Artist</p>
               <h3 lang="en">Training to Protect Friends</h3>
               <p class="character-description" lang="en">Bacana is a fighter who protects his friends with discipline, confidence, and self-control. Martial arts teach people to stay calm, avoid danger, and respond safely when someone they care about needs help.</p>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="bacana-character-translation">Show Portuguese translation</button>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="bacana-character-translation">Show Portuguese translations</button>
               <p class="translation" id="bacana-character-translation" lang="pt-BR" hidden>PT: Bacana é um lutador que protege os amigos com disciplina, confiança e autocontrole. As artes marciais ensinam a manter a calma, evitar perigos e agir com segurança quando alguém querido precisa de ajuda.</p>
             </div>
           </article>
           <article class="character-card">
-            <img src="images/harrison_noel.gif" alt="Harrison dressed for a classic Christmas celebration." loading="lazy">
-            <div class="character-card-content">
-              <p class="character-label">Harrison · Santa Claus</p>
-              <h3 lang="en">Kind as Santa Claus</h3>
-              <p class="character-description" lang="en">Harrison is as kind as Santa Claus. Santa is the main gift-giving character in many Christmas traditions and represents generosity, joy, kindness, and holiday magic.</p>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="harrison-character-translation">Show Portuguese translation</button>
-              <p class="translation" id="harrison-character-translation" lang="pt-BR" hidden>PT: Harrison é gentil como o Papai Noel. Em muitas tradições de Natal, Papai Noel é a principal figura que distribui presentes e representa generosidade, alegria, gentileza e a magia das festas.</p>
-            </div>
-          </article>
-          <article class="character-card">
-            <img src="images/neto_fatnasma.gif" alt="Neto dressed as a Christmas ghost." loading="lazy">
+            <img src="images/neto_fatnasma.gif" alt="Neto caracterizado como um fantasma de Natal." loading="lazy">
             <div class="character-card-content">
               <p class="character-label">Neto · Christmas Ghost</p>
               <h3 lang="en">A Spirit of Reflection</h3>
               <p class="character-description" lang="en">Neto always brings reflection through his Artificial Intelligence creations and ideas. Like the Christmas ghosts in <cite>A Christmas Carol</cite>, he connects technology, choices, and the lessons of the past year to inspire positive change.</p>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="neto-character-translation">Show Portuguese translation</button>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="neto-character-translation">Show Portuguese translations</button>
               <p class="translation" id="neto-character-translation" lang="pt-BR" hidden>PT: Neto sempre nos faz refletir por meio de suas criações e ideias de inteligência artificial. Como os fantasmas de Natal em <cite>Um Conto de Natal</cite>, ele conecta tecnologia, escolhas e lições do ano que passou para inspirar mudanças positivas.</p>
             </div>
           </article>
-          <article class="character-card">
-            <img src="images/adilson_grinch.webp" alt="Adilson dressed as the Grinch." loading="lazy">
+          <article class="character-card adilson-card">
+            <img src="images/adilson_grinch.webp" alt="Adilson caracterizado como o Grinch." loading="lazy">
             <div class="character-card-content">
               <p class="character-label">Adilson · The Grinch</p>
               <h3 lang="en">From Isolation to Community</h3>
               <p class="character-description" lang="en">The Grinch begins as a Christmas outsider but learns that the holiday is about community and generosity. Like Adilson, who is admired for bringing everyone together, the character shows how kindness can unite people. Adilson is also a real mayor (prefeito).</p>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="adilson-character-translation">Show Portuguese translation</button>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="adilson-character-translation">Show Portuguese translations</button>
               <p class="translation" id="adilson-character-translation" lang="pt-BR" hidden>PT: O Grinch começa como alguém que não faz parte da celebração, mas aprende que o Natal é sobre comunidade e generosidade. Assim como Adilson, admirado por reunir todos, o personagem mostra como a gentileza pode unir as pessoas. Adilson também é um prefeito de verdade.</p>
             </div>
           </article>
-          <article class="character-card">
-            <img src="images/Khalifa_esqueceramdemim.jpeg" alt="Khalifa dressed for the movie Home Alone." loading="lazy">
+          <article class="character-card khalifa-card">
+            <img src="images/Khalifa_esqueceramdemim.jpeg" alt="Khalifa caracterizado para o filme Esqueceram de Mim." loading="lazy">
             <div class="character-card-content">
               <p class="character-label">Khalifa · Home Alone</p>
               <h3 lang="en">The Classic Nobody Will Forget</h3>
               <p class="character-description" lang="en">Even if Khalifa can be a little annoying, nobody will forget his relevance. Like <cite>Home Alone</cite>, the classic 1990 Christmas movie, the character may create funny trouble but always leaves a memorable and important place in the story.</p>
-              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="khalifa-character-translation">Show Portuguese translation</button>
+              <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="khalifa-character-translation">Show Portuguese translations</button>
               <p class="translation" id="khalifa-character-translation" lang="pt-BR" hidden>PT: Mesmo que Khalifa possa ser um pouco irritante, ninguém vai esquecer sua importância. Como <cite>Esqueceram de Mim</cite>, o clássico natalino de 1990, o personagem pode causar confusões engraçadas, mas sempre ocupa um lugar marcante e importante na história.</p>
             </div>
           </article>
@@ -549,6 +566,12 @@
       <span>English Tuesday · A little holiday English</span>
       <span>Keep learning. Keep cozy. ☃</span>
     </div>
+    <div class="wrap tmdb-credit">
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" aria-label="The Movie Database (TMDB)">
+        <img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="The Movie Database (TMDB)">
+      </a>
+      <span>This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</span>
+    </div>
   </footer>
 
   <script>
@@ -557,41 +580,86 @@
     const pequetitoToggle = document.getElementById("pequetito-toggle");
     const felipeImage = document.getElementById("felipe-character-image");
 
-    pequetitoToggle.addEventListener("click", () => {
+    pequetitoToggle?.addEventListener("click", () => {
       const showPequetito = pequetitoToggle.getAttribute("aria-pressed") !== "true";
       felipeImage.src = showPequetito ? "images/godoi_pequetito.webp" : "images/felipe_dolynho.webp";
       felipeImage.alt = showPequetito
-        ? "Godoi dressed as Pequetito."
-        : "Felipe wearing a holiday costume inspired by the Dollynho mascot.";
+        ? "Godoi caracterizado como Pequetito."
+        : "Felipe usando uma fantasia natalina do mascote Dollynho.";
       pequetitoToggle.setAttribute("aria-pressed", String(showPequetito));
       pequetitoToggle.textContent = showPequetito ? "Back to Dollynho" : "Show Pequetito";
     });
+
+    const getSpeechVoices = () => {
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.some((voice) => voice.lang.toLowerCase().startsWith("en"))) {
+        return Promise.resolve(voices);
+      }
+
+      return new Promise((resolve) => {
+        let timeoutId;
+        const finish = () => {
+          const availableVoices = window.speechSynthesis.getVoices();
+          if (!availableVoices.some((voice) => voice.lang.toLowerCase().startsWith("en"))) {
+            return;
+          }
+          window.speechSynthesis.removeEventListener("voiceschanged", finish);
+          window.clearTimeout(timeoutId);
+          resolve(availableVoices);
+        };
+        window.speechSynthesis.addEventListener("voiceschanged", finish);
+        timeoutId = window.setTimeout(() => {
+          window.speechSynthesis.removeEventListener("voiceschanged", finish);
+          resolve(window.speechSynthesis.getVoices());
+        }, 2000);
+      });
+    };
+
+    const speakEnglish = async (text) => {
+      if (!("speechSynthesis" in window)) {
+        window.alert("Your browser does not support spoken English.");
+        return;
+      }
+
+      const voices = await getSpeechVoices();
+      const englishVoice = voices.find((voice) => voice.lang.toLowerCase().startsWith("en-us"))
+        || voices.find((voice) => voice.lang.toLowerCase().startsWith("en"));
+      if (!englishVoice) {
+        window.alert("No English voice is available. Add an English speech voice in your system or browser settings, then reload this page.");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = englishVoice.lang;
+      utterance.rate = 0.8;
+      utterance.voice = englishVoice;
+      window.speechSynthesis.speak(utterance);
+    };
 
     translationToggles.forEach((translationToggle) => {
       translationToggle.addEventListener("click", () => {
         const showTranslation = translationToggle.getAttribute("aria-expanded") !== "true";
         const translation = translationToggle.parentElement.querySelector(".translation");
-        const translationLabel = translationToggle.closest(".character-card") ? "translation" : "translations";
         translation.hidden = !showTranslation;
         translationToggle.setAttribute("aria-expanded", String(showTranslation));
         translationToggle.textContent = showTranslation
-          ? `Hide Portuguese ${translationLabel}`
-          : `Show Portuguese ${translationLabel}`;
+          ? "Hide Portuguese translations"
+          : "Show Portuguese translations";
       });
     });
 
     letterCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        if (!("speechSynthesis" in window)) {
-          window.alert("Your browser does not support spoken letter names.");
-          return;
-        }
+      card.addEventListener("click", () => speakEnglish(card.dataset.letter));
+    });
 
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(card.dataset.letter);
-        utterance.lang = "en-US";
-        utterance.rate = 0.8;
-        window.speechSynthesis.speak(utterance);
+    document.querySelectorAll(".acronym-speak").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".acronym-card");
+        const acronym = card.querySelector("h3").textContent;
+        const spokenAcronym = acronym === "LOL" ? acronym : [...acronym].join(". ");
+        const meaning = card.querySelector("p:not(.translation):not(.acronym-meaning)").textContent;
+        speakEnglish(`${spokenAcronym}. ${meaning}`);
       });
     });
   </script>
