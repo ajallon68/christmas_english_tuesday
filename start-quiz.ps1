@@ -22,7 +22,7 @@ namespace ChristmasEnglishQuiz
         private const int FirstPort = 8000;
         private const int LastPort = 8010;
         private const int QuestionDurationMs = 20000;
-        private static readonly int[] CorrectAnswers = { 2, 0, 1, 3, 0, 1, 0, 1, 1, 2 };
+        private static readonly int[] CorrectAnswers = { 2, 0, 1, 3, 0, 1, 0, 1, 1, 2, 1, 1, 0, 0, 0 };
         private readonly string _root;
         private readonly object _roomsLock = new object();
         private readonly Dictionary<string, Room> _rooms = new Dictionary<string, Room>(StringComparer.Ordinal);

@@ -139,9 +139,9 @@
     .acronym-card p { margin: 0; color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.5; }
     .acronym-card .translation { margin-top: 5px; color: var(--pine-light); font-size: 14px; font-weight: 600; }
     .acronym-card small { display: block; margin-top: 9px; color: var(--muted); font-size: 13px; line-height: 1.55; }
-    .translation-toggle { width: 100%; margin: 10px 0 0; padding: 8px 10px; border: 1px solid #c9d3ca; border-radius: 99px; background: var(--paper); color: var(--pine); cursor: pointer; font-size: 13px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
-    .translation-toggle:hover { transform: translateY(-1px); background: #edf2eb; }
-    .translation-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .translation-toggle, .character-image-toggle { width: 100%; margin: 10px 0 0; padding: 8px 10px; border: 1px solid #c9d3ca; border-radius: 99px; background: var(--paper); color: var(--pine); cursor: pointer; font-size: 13px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
+    .translation-toggle:hover, .character-image-toggle:hover { transform: translateY(-1px); background: #edf2eb; }
+    .translation-toggle:focus-visible, .character-image-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     [hidden] { display: none !important; }
     .say-it { margin-top: 24px; padding: 17px 20px; border-left: 3px solid var(--gold); background: #f2ecdc; color: #566158; font-size: 12px; line-height: 1.7; }
     .say-it strong { color: var(--pine); }
@@ -399,9 +399,9 @@
             <div class="character-card-content">
               <p class="character-label">Alek · Rudolph</p>
               <h3 lang="en">Rudolph, the Red-Nosed Reindeer</h3>
-              <p class="character-description" lang="en">Rudolph was created by Robert L. May in 1939 for a Christmas booklet commissioned by the Montgomery Ward department store. His story became even more famous through the 1964 stop-motion TV special <cite>Rudolph the Red-Nosed Reindeer</cite>.</p>
+              <p class="character-description" lang="en">Rudolph was created by Robert L. May in 1939 for a Christmas booklet commissioned by the Montgomery Ward department store. His story became even more famous through the 1964 stop-motion TV special <cite>Rudolph the Red-Nosed Reindeer</cite>. Alek and Rudolph will always light up our Christmas with their bright red noses.</p>
               <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="alek-character-translation">Show Portuguese translation</button>
-              <p class="translation" id="alek-character-translation" lang="pt-BR" hidden>PT: Rudolph foi criado por Robert L. May em 1939 para um livreto de Natal encomendado pela loja de departamentos Montgomery Ward. Sua história ficou ainda mais famosa com o especial de TV em stop motion <cite>Rudolph the Red-Nosed Reindeer</cite>, de 1964.</p>
+              <p class="translation" id="alek-character-translation" lang="pt-BR" hidden>PT: Rudolph foi criado por Robert L. May em 1939 para um livreto de Natal encomendado pela loja de departamentos Montgomery Ward. Sua história ficou ainda mais famosa com o especial de TV em stop motion <cite>Rudolph the Red-Nosed Reindeer</cite>, de 1964. Alek e Rudolph sempre iluminarão nosso Natal com seus narizes vermelhos brilhantes.</p>
             </div>
           </article>
           <article class="character-card">
@@ -415,11 +415,12 @@
             </div>
           </article>
           <article class="character-card">
-            <img src="images/felipe_dolynho.webp" alt="Felipe wearing a holiday costume inspired by the Dollynho mascot." loading="lazy">
+            <img id="felipe-character-image" src="images/felipe_dolynho.webp" alt="Felipe wearing a holiday costume inspired by the Dollynho mascot." loading="lazy">
             <div class="character-card-content">
               <p class="character-label">Felipe · Dollynho</p>
               <h3 lang="en">The Holiday Mascot</h3>
-              <p class="character-description" lang="en">Dollynho is a cheerful, memorable mascot, and Felipe’s holiday costume brings that playful character to Christmas. Sometimes the best reason to choose a character is simply: out of ideas, Dollynho fits the party!</p>
+              <p class="character-description" lang="en">Dollynho is a cheerful, memorable mascot, and Felipe’s holiday costume brings that playful character to Christmas. Sometimes the best reason to choose a character is simply: out of ideas, Dollynho fits the party! But Pequetito is better than Dolly!</p>
+              <button class="character-image-toggle" id="pequetito-toggle" type="button" aria-pressed="false">Show Pequetito</button>
               <button class="translation-toggle" type="button" aria-expanded="false" aria-controls="felipe-character-translation">Show Portuguese translation</button>
               <p class="translation" id="felipe-character-translation" lang="pt-BR" hidden>PT: Dollynho é um mascote alegre e marcante, e a fantasia natalina de Felipe traz esse personagem divertido para o Natal. Às vezes, o melhor motivo para escolher um personagem é simplesmente: sem ideias, Dollynho combina com a festa!</p>
             </div>
@@ -525,7 +526,7 @@
             <p class="section-kicker">Lesson four · play together</p>
             <h2 id="quiz-title">Ready for the quiz?</h2>
           </div>
-          <p class="section-description">Play ten quick questions with your class and see the live leaderboard.</p>
+          <p class="section-description">Play fifteen quick questions about acronyms and Christmas characters with your class and see the live leaderboard.</p>
         </div>
         <div class="quiz-callout">
           <p>Double-click <code>start-quiz.bat</code> on the host computer, then invite players connected to the same Wi-Fi network.</p>
@@ -553,6 +554,18 @@
   <script>
     const letterCards = document.querySelectorAll(".letter-card");
     const translationToggles = document.querySelectorAll(".translation-toggle");
+    const pequetitoToggle = document.getElementById("pequetito-toggle");
+    const felipeImage = document.getElementById("felipe-character-image");
+
+    pequetitoToggle.addEventListener("click", () => {
+      const showPequetito = pequetitoToggle.getAttribute("aria-pressed") !== "true";
+      felipeImage.src = showPequetito ? "images/godoi_pequetito.webp" : "images/felipe_dolynho.webp";
+      felipeImage.alt = showPequetito
+        ? "Godoi dressed as Pequetito."
+        : "Felipe wearing a holiday costume inspired by the Dollynho mascot.";
+      pequetitoToggle.setAttribute("aria-pressed", String(showPequetito));
+      pequetitoToggle.textContent = showPequetito ? "Back to Dollynho" : "Show Pequetito";
+    });
 
     translationToggles.forEach((translationToggle) => {
       translationToggle.addEventListener("click", () => {
